@@ -1,0 +1,772 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Remove 301 Final</title>
+<meta name="claude:search" content="A study page for pre-clinical complete denture prosthodontics. Students pick a chapter, answer English multiple-choice questions with the idea explained, and read chapter summaries.">
+<style>
+:root{color-scheme:light;--bg:#f3f7f8;--card:#fff;--ink:#14323a;--mute:#56727a;--line:#d5e3e6;--pink:#b4486a;--ok:#dff3e6;--no:#fbe3e6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f2228;--card:#163039;--ink:#e6f1f3;--mute:#9dbac1;--line:#2b4a54;--pink:#ee8fab;--ok:#1d4a34;--no:#55262f}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f2228;--card:#163039;--ink:#e6f1f3;--mute:#9dbac1;--line:#2b4a54;--pink:#ee8fab;--ok:#1d4a34;--no:#55262f}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Tahoma,"Segoe UI",sans-serif}
+main{max-width:760px;margin:auto;padding:20px 14px}
+h1{margin:0;border-bottom:6px solid var(--pink);padding-bottom:6px;font-size:1.7rem}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer}
+button[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:var(--bg)}
+.q,.s{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0}
+.en{direction:ltr;text-align:left}
+.q button{display:block;width:100%;text-align:left;margin:5px 0}
+.q button.ok{background:var(--ok)}.q button.no{background:var(--no)}
+.a{display:none;border-top:1px dashed var(--line);margin-top:8px;padding-top:6px}.show .a{display:block}
+.a p{margin:2px 0}small{color:var(--mute)}
+</style></head><body><main>
+<h1 class="en">Remove 301 Final</h1>
+<style>
+.credit{direction:ltr;display:flex;flex-direction:column;align-items:center;gap:6px;margin:20px 0 22px;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.credit span{font-size:.7rem;font-weight:500;text-transform:uppercase;letter-spacing:.28em;margin-right:-.28em;opacity:.6}
+.credit b{font-size:clamp(1.35rem,6vw,1.75rem);font-weight:600;letter-spacing:-.01em;line-height:1.2}
+.credit:after{content:"";width:36px;height:2px;margin-top:4px;border-radius:2px;background:#b4486a}
+</style>
+<p class="credit en"><span>Developed by</span><b>Omar ElSetohei</b></p>
+<p>أسئلة MCQ وملخصات لكل شابتر</p>
+<nav id="ch"></nav>
+<nav><button id="tq" aria-pressed="true">الأسئلة</button><button id="ts" aria-pressed="false">Summary</button><button id="tw" aria-pressed="false">Written</button><button id="all">إظهار / إخفاء كل الإجابات</button></nav>
+<h2 id="h" class="en"></h2><div id="score"></div><div id="out"></div>
+</main>
+<script>
+// [name, summary lines]
+const C=[
+["Ch 1: Terminology & Steps",["Prosthetics: art & science of replacing missing body parts. Prosthesis: the replacement itself","Prosthodontics: restoring missing teeth and surrounding structures","Immediate denture: made before extraction, inserted at time of removal","Surfaces: impression (inner, fitting, unpolished), polished (outer), occlusal. Denture 3 surfaces, denture base 2","Border: junction of impression and polished surfaces. Flange: vertical extension. Palatal plate: horizontal","Objectives: mastication, facial dimensions, speech, remaining tissues, comfort","19 steps: diagnosis → primary impression → study cast → special tray → secondary impression → master cast → record block → jaw relation → mounting → setting → waxing → try-in → flasking → wax elimination → packing → curing → deflasking → delivery → follow up"]],
+["Ch 2: Extra-oral Landmarks",["Interpupillary line → incisal plane. Ala-tragus (Camper’s) → posterior occlusal plane","Canthus-tragus → arbitrary condyle location","Nasolabial sulcus: deeper with age. Vermilion border: transitional epithelium","Philtrum: diamond-shaped, flattens with tooth loss","Angular cheilitis: long edentulism, reduced vertical dimension, B12 deficiency","Mentolabial sulcus → maxillo-mandibular relation. Modiolus: meeting of facial muscle fibres"]],
+["Ch 3: Intra-oral Landmarks",["Primary stress bearing: maxillary ridge (upper), buccal shelf (lower). Rugae: secondary","Relieve: median palatine raphe (midline fracture), incisive papilla (burning), mental foramen (numb lip)","Upper central labial surface: 8–10 mm in front of incisive papilla","Fovea palatinae: denture extends 2 mm behind. Vibrating (Ah) line = posterior limit","Buccinator fibres are horizontal, so they don’t displace the denture","Masseter → distobuccal corner. Palatoglossal arch overextension → sore throat","Retromolar pad: covered, posterior limit of lower denture. Frena: V notch"]],
+["Ch 4: Impression Trays",["Impression = negative; cast = positive","Primary: stock tray, compound or alginate. Secondary: special tray, plaster, ZnO-E, rubber base","Trays: dentulous (flat floor, long flange), edentulous (rounded, short, L handle)","Stock tray space about 6 mm. Special tray 3–4 mm short of peripheral roll","Spacer 2–3 mm with tissue stops. Boxing: wax bead, or plaster and pumice","Techniques: mucostatic (rest, flabby ridge), mucocompressive (function, firm mucosa), selective pressure"]],
+["Ch 5: Relief & Post dam",["Relief: depression in denture, elevation in cast; done on master cast","Post dam: elevation in denture, depression in cast","Post dam functions: retention, no food entry, less gagging, compensates shrinkage","Soft palate: Class I gentle (broad seal), II medium, III sharp (narrow seal)","PPS methods: conventional (indelible pencil), fluid wax (functional)"]],
+["Ch 6: Occlusion Blocks",["Trial base + occlusion rim","Temporary: wax, shellac, cold cure, PVA, swaged tin. Permanent: heat cure, cast metal","Stabilise base: tin foil then ZnO-E reline","Lines: midline, lip lines (tooth length), canine lines (width)","Anterior height 20–22, posterior 18–20 mm; width 4–6 anterior, 8–12 posterior"]],
+["Ch 7: Facebow & Articulators",["Facebow: maxilla to hinge axis relation, transferred to articulator","Kinematic: exact axis. Ear facebow: arbitrary axis","Simple hinge: centric only. Mean value: + facebow or Bonwill (4 inch)","Semi-adjustable: + protrusive. Fully: + right and left lateral records","Hanau: L = H/8 + 12"]],
+["Ch 8: Mandibular Movement",["Rotation: lower compartment. Translation: upper compartment","Bennett movement: lateral bodily shift","Sagittal tracing: Posselt. Horizontal: Gothic arch","More overbite → steeper incisal angle; more overjet → smaller","Spee (anteroposterior), Wilson (side to side), Monson (8 inch sphere)","Christensen: posterior gap in protrusion"]],
+["Ch 9: Jaw Relations",["Centric relation: bone to bone. Centric occlusion: teeth","Free way space = VDR − VDO = 2–4 mm","High VDO: clicking, soreness, bone resorption. Low VDO: angular cheilitis, TMJ pain, cheek biting","Anterior plane: interpupillary. Posterior: ala-tragus. Rim 1–2 mm below lip","Before mounting: only wax rims touch"]],
+["Ch 10: Artificial Teeth",["6 upper anteriors width: slightly less than 1/3 bizygomatic width","Face: parallel lines = square, converging = tapered, diverging = ovoid","Cusps: anatomic 33°, modified 20°, non-anatomic 0°","Acrylic: chemical bond, wears. Porcelain: mechanical bond, clicks, resists wear"]],
+["Ch 11: Waxing Up",["Flanges concave; gingival papilla convex","No concavity on lingual directly under teeth","Thick palate → lisping; insufficient wax → whistling","Stippling lowers shine but increases stain and calculus"]],
+["Processing & Lab Errors",["Flasking → wax elimination (5 min boiling) → packing → curing → deflasking → remount → finishing","Mix: 30 ml polymer : 10 ml monomer; pack in dough stage","Trial closure, then clamp 30 min","Short cycle: 160°F 90 min (textbooks usually add 100°C for 30 min). Long: 9 h at 70°C then 100°C 30 min","Porosity: rapid heating, sticky packing. Crazing: contamination, rapid cooling. Sandy: dry mix"]],
+["Repair of Complete Denture",["Midline fracture: poor relief, teeth off ridge, resorption","Teeth debonding: wax or separating medium, late dough, underpacking","Steps: assemble → cast → bevel, dovetails → wax → index → monomer + cold cure","Cold cure minimises warpage. Reline old dentures after repair","Posterior tooth replacement → remount"]]];
+// q | correct | 3 wrong | idea
+const Q={0:`A prosthesis is|An artificial replacement of a missing body part|A branch of dental science|A negative copy of tissues|A device that holds impression material|الفرق بين العلم والجهاز
+A dentulous patient has|Natural teeth present|No natural teeth|Only artificial teeth|Only roots removed|Dentulous
+Partially edentulous means|Some natural teeth are absent|All natural teeth are absent|No tooth is absent|Teeth are unerupted|الفقد الجزئي
+A denture replacing one or more teeth is a|Partial denture|Complete denture|Trial base|Special tray|أنواع الأطقم
+An immediate denture is constructed|Before extraction of teeth|Six months after extraction|After bone healing|After follow up|وقت التصنيع
+The surface in intimate contact with the ridge is the|Impression surface|Polished surface|Occlusal surface|Buccal surface|أسطح الطقم
+The polished surface is also called the|Outer surface|Inner surface|Fitting surface|Tissue surface|المسميات البديلة
+The surface opposing lip and cheek mucosa is the|Polished surface|Impression surface|Fitting surface|Unpolished surface|وظيفة السطح الخارجي
+The flange related to the tongue is the|Lingual flange|Labial flange|Buccal flange|Palatal plate|أنواع الفلانج
+How many surfaces does a denture base have?|Two|Three|One|Four|القاعدة بدون أسنان
+Which is NOT a listed objective?|Stimulating new tooth eruption|Restoring speech|Restoring facial contours|Patient comfort|سؤال الاستثناء
+The first step in denture construction is|Examination and diagnosis|Primary impression|Flasking|Mounting|ترتيب الخطوات
+The study cast is poured after the|Primary impression|Secondary impression|Try-in|Jaw relation|ترتيب الخطوات
+The master cast is poured from the|Secondary impression|Primary impression|Wax rim|Try-in denture|master cast
+The record block is constructed after|Pouring the master cast|Delivery|Deflasking|Setting of teeth|ترتيب المعمل
+Which is a laboratory step?|Mounting casts on articulator|Primary impression|Try-in|Follow up|clinical vs lab
+Setting of teeth comes directly after|Mounting on the articulator|Try-in|Curing|Secondary impression|خطوة 10
+Try-in comes directly after|Waxing up|Flasking|Delivery|Mounting|خطوة 12
+Curing is preceded by|Packing acrylic resin|Deflasking|Delivery|Waxing up|followed by / preceded by
+The step after deflasking in the list is|Delivery|Try-in|Mounting|Packing|خطوة 18
+A patient lost all upper teeth and kept four lower anteriors. Which description is correct?|Completely edentulous maxilla and partially edentulous mandible|Partially edentulous maxilla and dentulous mandible|Completely edentulous patient needing two complete dentures|Partially edentulous maxilla and completely edentulous mandible|الحكم على كل arch لوحده
+A denture is made while the hopeless anteriors are still in the mouth and seated at the extraction visit. What decides that it is an immediate denture?|Built before extraction and inserted at the time of removal|Built after extraction and inserted on the same day|Built before extraction and inserted after full healing|Built after healing and inserted without a try-in|التعريف له شرطين: وقت التصنيع ووقت التسليم
+Which statement correctly separates a prosthesis from prosthodontics?|One is the replacement itself, the other is a branch of dental science|One replaces teeth only, the other replaces any body part|One is an art, the other is the device made by that art|One is made in the clinic, the other is made in the laboratory|متخلطش بين الجهاز والعلم
+Which surface can NOT be called by the other three names?|Polished surface|Fitting surface|Impression surface|Unpolished surface|التلاتة التانيين أسماء لنفس السطح
+A sore spot lies exactly where the fitting surface meets the outer surface. Which part is responsible?|Denture border|Denture flange|Palatal plate|Occlusal surface|الالتقاء بين السطحين هو الـ border
+A denture base without teeth is compared with the finished denture. What is added to its surfaces?|The occlusal surface of the artificial teeth|A second polished surface on the palate|A second impression surface on the flange|The border, counted as a separate surface|القاعدة 2 والطقم 3
+Which extends vertically and which extends horizontally?|Flange is vertical and palatal plate is horizontal|Palatal plate is vertical and flange is horizontal|Border is vertical and flange is horizontal|Flange is horizontal and border is vertical|مقارنة الاتجاه
+Sunken cheeks and lips are corrected by the new denture. Which objective is met most directly?|Restoration of facial dimensions and contours|Restoration of mastication|Restoration of the remaining natural tissues|Restoration of speech|اربط الشكوى بالهدف
+Which sequence is correct?|Study cast, special tray, secondary impression, master cast|Study cast, secondary impression, special tray, master cast|Master cast, special tray, secondary impression, study cast|Special tray, study cast, secondary impression, master cast|كل خطوة معتمدة على اللي قبلها
+The dentist has just recorded the jaw relation. What is the next laboratory step?|Mounting the casts on the articulator|Setting of the artificial teeth|Construction of the occlusion block|Waxing up of the trial denture|الترتيب 8 ثم 9
+The record block is ready. Which visit comes next for the patient?|Jaw relation recording and tooth selection|Secondary impression|Try-in of the waxed denture|Delivery of the denture|الخطوة 7 معمل و8 عيادة
+Which list contains only clinical steps?|Primary impression, secondary impression, try-in|Primary impression, pouring master cast, try-in|Jaw relation, mounting, delivery|Try-in, waxing up, follow up|أي خطوة معمل واحدة تبوظ الإجابة
+Which list contains only laboratory steps?|Special tray, mounting, flasking|Study cast, secondary impression, packing|Setting of teeth, try-in, curing|Waxing up, deflasking, delivery|دور على الدخيلة العيادية
+How many clinical visits or steps happen before mounting, excluding follow up?|Four: diagnosis, two impressions and jaw relation|Three: two impressions and jaw relation|Five: diagnosis, two impressions, jaw relation and try-in|Two: primary and secondary impressions|عد الخطوات العيادية 1 و2 و5 و8
+Which step lies between wax elimination and curing?|Packing acrylic resin|Flasking|Deflasking|Waxing up|14 ثم 15 ثم 16
+A technician flasks a denture that the patient never tried in. Which step was skipped just before flasking?|The clinical try-in|The waxing up|The setting of teeth|The mounting|12 try-in قبل 13 flasking
+Which is the first step of processing, as distinct from the first step of construction?|Flasking|Examination and diagnosis|Waxing up|Wax elimination|سؤالين شكلهم واحد
+Which pair shows a step and the step directly following it?|Setting of teeth then waxing up|Waxing up then flasking|Try-in then wax elimination|Packing then deflasking|followed by يعني مباشرة
+Which cast is used to build the record block?|Master cast from the secondary impression|Study cast from the primary impression|Study cast from the secondary impression|Master cast from the primary impression|master للشغل النهائي
+Which is NOT among the listed objectives?|Prevention of all further bone resorption|Restoration of the remaining natural tissues|Satisfaction and comfort of the patient|Restoration of mastication|انتبه للصياغة المبالغ فيها`,
+1:`The interpupillary line orients the|Incisal plane|Posterior occlusal plane|Condyle position|Vermilion border|أهميته
+Camper’s line is another name for the|Ala-tragus line|Canthus-tragus line|Interpupillary line|Mentolabial sulcus|اسم بديل
+The ala-tragus line orients the|Posterior occlusal plane|Incisal plane|Midline|Condyle axis|أهميته
+The canthus-tragus line starts at the|Outer canthus of the eye|Inner canthus|Ala of nose|Pupil|مساره
+With aging the nasolabial sulcus becomes|More prominent|Less prominent|Absent|Horizontal|تأثير السن
+The nasolabial sulcus can be approximately restored by|Anterior tooth position and flange contour|Posterior teeth only|Palatal relief|Post damming|استعادته
+After tooth loss and resorption the vermilion border|Drops inward|Moves outward|Enlarges|Stays unchanged|بعد الفقد
+The philtrum is located at the|Center of the upper lip|Center of the lower lip|Chin|Cheek|المكان
+A cause of angular cheilitis is|Reduced vertical dimension|Increased vertical dimension|Thick palate|Porcelain teeth|الأسباب
+Which vitamin deficiency is linked to angular cheilitis in the lecture?|Vitamin B12|Vitamin C|Vitamin D|Vitamin K|نقص فيتامين
+The mentolabial sulcus lies between the|Lower lip and chin|Upper lip and nose|Cheek and ear|Two lips|المكان
+Its curvature indicates the|Maxillo-mandibular relationship|Tooth shade|Saliva flow|Condyle axis|دلالته
+After resorption the modiolus|Drops inward|Moves upward and out|Disappears into bone|Is unchanged|بعد الفقد
+Loss of which teeth deprives the modiolus of support?|Maxillary teeth|Lower incisors only|Third molars only|None|الدعم
+Which is a depression?|Modiolus|Ala-tragus line|Interpupillary line|Camper’s line|تصنيف
+Outer canthus to mouth corner equals base of nose to|Lower edge of mandible|Tragus|Pupil|Hairline|قياس الوجه
+The philtrum form is restored by|Tooth arrangement and flange contour|Post dam|Relief of rugae|Lingual flange|استعادته
+The landmark under the base of the nose is the|Philtrum|Mentolabial sulcus|Modiolus|Tragus|المكان
+The canthus belongs to the|Eye|Ear|Chin|Nose|تشريح
+A parallel to the incisal plane in front view is the|Interpupillary line|Canthus-tragus line|Nasolabial sulcus|Mentolabial sulcus|تطبيق
+The upper occlusal rim looks tilted when viewed from the front. Which reference should guide the correction?|Interpupillary line|Ala-tragus line|Canthus-tragus line|Nasolabial sulcus|الأمام مع البؤبؤين
+The rim is level from the front but its back part slopes wrongly in side view. Which reference is needed?|Camper's line|Interpupillary line|Canthus-tragus line|Mentolabial sulcus|Camper هو ala-tragus
+A dentist confuses two lines that both end at the tragus. Which pairing of origin and use is correct?|Canthus line locates condyles, ala line orients the occlusal plane|Canthus line orients the occlusal plane, ala line locates condyles|Both lines locate condyles from different origins|Both lines orient the incisal plane|الفرق في البداية والاستخدام
+Condyle location found by the canthus-tragus line is best described as|Arbitrary|Exact kinematic|Functional|Selective|تقريبي مش exact
+An edentulous patient has flattening under the nose. Which plan addresses it?|Correct tooth arrangement and flange contour|Deeper post dam and palatal relief|Lower cusp angle of posterior teeth|Notching the labial frenum more deeply|دعم الشفة من الأسنان والفلانج
+Which change is expected with age rather than lost by it?|Nasolabial sulcus becomes more prominent|Philtrum becomes deeper and sharper|Vermilion border becomes wider|Modiolus moves outward|واحد بس بيزيد
+Which factor does NOT determine how much vermilion border shows?|Position of the retromolar pad|Bulk of orbicularis oris|Amount of labial alveolar bone|Alignment of anterior teeth|3 عوامل بس
+A long-time denture wearer has fissured mouth corners. Teeth are badly worn. What is the most likely denture-related cause?|Reduced vertical dimension|Increased vertical dimension|Overthick palate|Excessive midline relief|التآكل يقلل الـ VD
+Angular cheilitis persists although the vertical dimension was correctly restored. Which listed cause should be checked?|Vitamin B12 deficiency|Vitamin C deficiency|A high labial frenum|A large torus palatinus|مش كل سبب من الطقم
+The mentolabial sulcus is mainly a clue to|The maxillo-mandibular relationship|The position of the condyle axis|The inclination of the incisal plane|The amount of saliva|انحناؤه له دلالة
+Which landmark is a meeting point of muscle fibres and not of the two lips?|Modiolus|Angle of the mouth|Philtrum|Vermilion border|الاتنين فيهم meeting point
+Where would you look for the modiolus?|Below and distal to the angle of the mouth|Above and mesial to the angle of the mouth|Between the lower lip and chin|At the centre of the upper lip|المكان
+The modiolus collapsed inward. Loss of which support is mainly blamed?|Maxillary teeth|Mandibular third molars|Lower incisors|The retromolar pad|نص المحاضرة
+Which pair is wrongly matched?|Philtrum and pear shape|Incisal plane and interpupillary line|Modiolus and muscle fibres|Vermilion and transitional epithelium|philtrum شكله diamond
+Which group contains only imaginary lines?|Interpupillary, ala-tragus, canthus-tragus|Interpupillary, mentolabial, ala-tragus|Canthus-tragus, nasolabial, interpupillary|Camper's, vermilion, canthus-tragus|الـ sulcus مش خط وهمي
+The distance from outer canthus to mouth corner helps estimate which other distance?|Base of nose to lower edge of mandible|Ala of nose to tragus|Pupil to pupil|Lower lip to chin only|قياس الوجه
+Why do sunken lips occur after extraction?|Lost teeth and resorbed bone remove lip support|Orbicularis oris disappears|The vermilion turns into skin|The condyle moves forward|الدعم
+Which two structures are both restored approximately by anterior teeth and flange contour?|Nasolabial sulcus and philtrum|Tragus and ala|Fovea and vibrating line|Condyle and canthus|نفس العلاج
+A side view shows the chin and lower lip relation is abnormal. Which landmark gives the clue?|Mentolabial sulcus|Nasolabial sulcus|Philtrum|Interpupillary line|sulcus تحت الشفة
+Which statement about the ala-tragus line is false?|It orients the anterior incisal plane in front view|It runs from nose to ear|It is also called Camper's line|It guides the posterior occlusal plane|سؤال النفي`,
+2:`Primary stress bearing area in the maxilla|Residual alveolar ridge|Median raphe|Incisive papilla|Fovea palatinae|stress bearing
+Primary stress bearing area in the mandible|Buccal shelf|Mental foramen|Genial tubercle|Lingual frenum|stress bearing
+The maxillary tuberosity helps in|Retention and support|Speech only|Taste|Saliva secretion|أهميته
+Lack of relief of the median palatine raphe causes|Rocking and midline fracture|Numb lip|Lisping only|Better retention|relief
+Pressure on the incisive papilla causes|Burning sensation|Sore throat|Numb lower lip|Deafness|relief
+The rugae are associated with|Taste and speech|Vision|Hearing|Mastication force only|وظيفتها
+A large torus palatinus should be|Surgically removed|Covered tightly|Post dammed|Polished|torus
+The lower residual ridge is formed of|Cancellous bone|Dense compact bone|Cartilage|Fibrous tissue only|نوع العظم
+The external oblique ridge gives attachment to|Buccinator|Masseter|Genioglossus|Palatoglossus|عضلة
+The buccal shelf is bounded externally by the|External oblique line|Mylohyoid ridge|Midline|Retromolar pad|حدوده
+Relief over the mental foramen prevents|Numbness of the lower lip|Gagging|Lisping|Sore throat|relief
+The retromolar pad is|Pear-shaped|Diamond-shaped|V-shaped|Square|الشكل
+Torus mandibularis is found near the|Premolars, lingually|Molars, buccally|Incisors, labially|Ramus|المكان
+The mylohyoid ridge is on which surface of the mandible?|Medial|Lateral|Inferior|Posterior ramus|المكان
+The labial frenum is managed by|A V-shaped notch|Extra thickness|Post damming|Surgery always|frenum
+Contraction of buccinator does not displace the denture because its fibres are|Horizontal|Vertical|Circular|Absent|عضلة
+The vibrating line separates|Movable and immovable soft palate|Hard and soft bone|Lip and cheek|Ridge and vestibule|Ah line
+The masseter affects which corner of the lower denture?|Distobuccal|Mesiolingual|Labial|Distolingual|masseter
+The lingual pouch is bounded posteriorly by|Palatoglossus|Masseter|Buccinator|Orbicularis oris|حدوده
+Lingual flanges avoid overextension near the sublingual gland because it may|Bulge above the mandible body|Turn to bone|Stop taste|Fracture the denture|السبب
+A patient complains of burning in the front of the palate. Which area needs relief?|Incisive papilla|Median palatine raphe|Fovea palatinae|Palatine rugae|burning يعني ضغط على الأعصاب
+A lower denture causes numbness of the lip in a severely resorbed ridge. Why is this more likely now?|The mental foramen has come to lie more superiorly|The mental foramen has moved lingually|The mylohyoid muscle has attached higher|The buccal shelf has become flabby|اربط resorption بمكان الفتحة
+The upper denture rocks and then splits down the middle. What was most likely omitted?|Relief of the median palatine raphe|Coverage of the tuberosity|Notching of the buccal frenum|Copying of the rugae|rocking ثم midline fracture
+Why is the maxillary ridge a primary stress bearing area while the raphe is relieved?|The ridge has dense fibrous tissue, the raphe a thin covering|The ridge is movable, the raphe is firm|The ridge has thin mucosa, the raphe thick fibrous tissue|The ridge is cancellous, the raphe is glandular|سمك الغطاء
+Which pair gives the primary stress bearing areas, upper then lower?|Residual ridge and buccal shelf|Rugae and residual ridge|Residual ridge and retromolar pad|Tuberosity and external oblique ridge|متلخبطش primary مع secondary
+The buccal shelf bears load well for two reasons. Which are they?|Parallel to occlusal plane and dense compact bone|Perpendicular to occlusal plane and cancellous bone|Covered by glands and very movable|Sharp crest and thin mucosa|السببين مع بعض
+The incisive papilla is used as a guide in tooth setting. Where should the labial surfaces of the upper centrals be relative to its middle?|8-10 mm in front of it|8-10 mm behind it|2 mm in front of it|Directly over it|اتجاه ورقم
+The posterior border of an upper denture ends at the fovea itself. What is the error?|It is short and should extend 2 mm behind|It is long and should end 2 mm in front|It is correct for a Class I palate|It should end at the incisive papilla|2 mm خلف
+Which landmark separates movable from immovable soft palate?|Vibrating line|Midpalatine raphe|External oblique line|Palatoglossal arch|Ah line
+The patient gets a sore throat with a new lower denture. Which area is overextended?|Distolingual flange near palatoglossal arch|Distobuccal corner near the masseter|Labial flange near the frenum|Lingual flange near the frenum|الزور يعني distolingual
+The lower denture lifts when the patient clenches, with soreness at the distobuccal corner. Which muscle was ignored?|Masseter|Buccinator|Mylohyoid|Genioglossus|masseteric groove
+Why may flanges extend into the buccal vestibule although buccinator lies there?|Its fibres run horizontally so contraction does not displace|Its fibres run vertically so contraction seats the base|It has no contraction during function|It attaches to the crest of the ridge|اتجاه الألياف
+A small palatal torus and a very large one are found in two patients. What is the correct plan?|Relieve the small one and remove the large one|Remove the small one and relieve the large one|Post dam both of them|Relieve both and never operate|الحجم يحدد
+Which structure is wrongly matched with its attachment?|External oblique ridge and genioglossus|Genial tubercles and geniohyoid|Genial tubercles and genioglossus|External oblique ridge and buccinator|external oblique للـ buccinator
+Why is the lingual flange not extended over the sublingual gland area?|With resorption the gland may bulge above the mandible body|The gland turns to bone with age|The gland attaches the buccinator there|The denture would block taste buds of the palate|resorption شديد
+Which structure should be covered by the denture as a shock absorber?|Retromolar pad|Mental foramen|Incisive papilla|Lingual frenum|غطيها
+Which boundary of the lingual pouch is wrong?|Anteriorly the masseter|Posteriorly the palatoglossus|Medially the tongue|Laterally the medial aspect of the mandible|الأمام mylohyoid
+Which pair lists a supporting structure and then a limiting structure?|Tuberosity and hamular notch|Labial vestibule and buccal shelf|Vibrating line and rugae|Buccal frenum and residual ridge|support ثم limit
+Severe lower ridge resorption produced flabby tissue. What is the proper management?|Special impression technique or surgery|Heavier occlusal load on the ridge|Deeper post dam|Porcelain teeth with steep cusps|flabby بيقلل الثبات
+Which landmark determines the posterior limit of the lower denture?|Posterior end of the retromolar pad|Hamular notch|Fovea palatinae|Mental foramen|متخلطش بين الفكين`,
+3:`The preliminary impression records|Arch dimensions|Fine details|Jaw relation|Tooth shade|الهدف
+The secondary impression records|Fine details|Rough dimensions only|Vertical dimension|Occlusion|الهدف
+The secondary impression uses a|Special tray|Stock tray|Bite fork|Flask|نوع التراي
+The primary impression is poured to make the|Study cast|Master cast|Plaster index|Final denture|الاستخدام
+A primary impression material is|Impression compound|ZnO eugenol|Plaster|Wax spacer|الخامات
+A secondary impression material is|ZnO eugenol|Modelling wax|Dental stone|Shellac|الخامات
+Trays for edentulous patients have|Rounded floor and short flanges|Flat floor and long flanges|Flat floor and short handle|No floor|مقارنة
+An edentulous tray handle is|L-shaped|Straight flat|Circular|Absent|اليد
+A custom tray is made on the|Diagnostic cast|Master cast|Flask|Articulator|الصنع
+The special tray handle is|Small and vertical|Long and horizontal|L-shaped and large|Not needed|اليد
+The wax spacer is usually used in the|Mucostatic technique|Mucocompressive technique|Flasking|Curing|spacer
+The perforations in the spacer are called|Tissue stops|Escape holes|Dovetails|Vents|مصطلح
+A method of boxing is|Wax bead|Injection|Fluid wax PPS|Gothic arch|الطرق
+Boxing helps to|Preserve impression borders|Record centric relation|Cure the resin|Select teeth|المميزات
+Mucostatic impression records tissues|At rest|At function|During swallowing only|After curing|المقارنة
+Mucocompressive impression records tissues|At function|At rest|Without contact|Selectively relieved|المقارنة
+The mucocompressive tray is|Non-perforated without spacer|Perforated with spacer|Perforated with tissue stops|Ready made|التراي
+Mucostatic technique needs a material that is|Flowy|Viscous|Rigid wax|Putty only|الخامة
+Firm healthy mucosa indicates|Mucocompressive technique|Mucostatic technique|Boxing only|Relief surgery|دواعي الاستخدام
+Ridges with sharp or sensitive areas need|Selective pressure|Definite pressure|No relief|Compound only|دواعي الاستخدام
+A flabby anterior ridge needs a final impression. Which set of choices fits?|Minimal pressure, tissues at rest, flowy material|Definite pressure, tissues at function, viscous material|Minimal pressure, tissues at function, viscous material|Definite pressure, tissues at rest, flowy material|الثلاثة لازم يتفقوا
+Which tray design suits the mucocompressive technique?|Non-perforated, no spacer, with occlusion rims|Perforated with spacer and tissue stops|Perforated stock tray with long flanges|Non-perforated with a 3 mm spacer|ضغط يعني من غير spacer
+Firm healthy mucosa and sharp sensitive ridge areas in two patients. Which techniques respectively?|Mucocompressive then selective pressure|Mucostatic then mucocompressive|Selective pressure then mucostatic|Mucocompressive then mucostatic|الترتيب مهم
+A partially edentulous patient needs a stock tray. What shape is expected over the edentulous saddle?|Rounded floor with short flanges|Flat floor with high flanges|Rounded floor with high flanges|Flat floor with short flanges|كل منطقة بشكلها
+The primary impression is made. Which two things are built from its cast?|Study cast use and the special tray|Master cast and trial denture base|Trial base and occlusion rim|Flask mould and record block|primary للـ study والـ special tray
+Which material list belongs to the final impression only?|Plaster, ZnO eugenol, rubber base|Compound, alginate, plaster|Alginate, ZnO eugenol, compound|Compound, rubber base, wax|متخلطش خامات primary
+Why does a special tray reduce dimensional change?|The bulk of impression material is smaller|The material sets without water|The tray is made of metal|The tissues are compressed harder|كمية أقل يعني تغير أقل
+A stock tray touches the ridge with no room for material. About how much space was needed?|6 mm|2 mm|10 mm|3 mm|متخلطش مع spacer
+Which number is the spacer thickness, not the special tray border reduction?|2-3 mm|3-4 mm|6 mm|8-10 mm|3 أرقام قريبة
+The special tray border should end where?|3-4 mm short of the peripheral roll|3-4 mm beyond the peripheral roll|Exactly at the vibrating line|6 mm short of the crest|short مش beyond
+What is the job of tissue stops?|Keep an even space for the material|Carry the tray handle|Vent the flask|Preserve the cast base|even thickness
+With impression plaster, why does an even thick space matter?|Broken pieces can be reassembled accurately|The plaster stops expanding|The tray becomes elastic|No separating medium is needed|plaster بيتكسر
+Which describes a cast and not an impression?|Positive reproduction of the tissues|Negative registration of the bearing area|Material carried in a tray|Record made at rest only|موجب وسالب
+The handle of an edentulous stock tray is L-shaped while a dentulous one is|Flat and straight|Small and vertical|Curved like an S|Absent|3 أنواع handles
+Which handle belongs to the special tray?|Small vertical handle that does not pull the vestibule|Long flat handle that stretches the lips|L-shaped handle reaching the chin|No handle at all|متشدش الـ vestibule
+The base of a cast came out thin with rounded borders lost. Which step was likely skipped?|Boxing the impression|Spacing the tray|Post damming|Remounting|boxing للشكل والحدود
+Which is NOT a listed aim of boxing?|Recording the jaw relation|Preserving the impression borders|Producing the desired cast size|Producing the desired form of the base|سؤال النفي
+Which pair lists the two methods of boxing?|Wax bead, and plaster with pumice|Wax bead, and tin foil|Shellac, and plaster with pumice|Compound, and carding wax|طرق الـ boxing
+Which is true of the mucostatic tray?|Perforated and used with a spacer|Non-perforated with occlusion rims|Stock tray without spacer|Selectively relieved without spacer|مقارنة التراي
+A clinician wants to record fine details and then pour the master cast. Which tray and material pair fits?|Special tray with ZnO and eugenol|Stock tray with impression compound|Special tray with impression compound|Stock tray with alginate|secondary = special tray + final material`,
+4:`A function of relief is to|Compensate for bone resorption|Increase tooth wear|Raise the vertical dimension|Change the shade|الوظيفة
+Relief also improves|Patient comfort and stability|Tooth colour|Saliva flow|Condylar path|الوظيفة
+Also a hard area in the maxilla|Torus palatinus|Palatine rugae|Labial vestibule|Fovea|hard areas
+A sensitive area in the mandible|Mental foramen|Torus mandibularis|Genial tubercle|Mylohyoid ridge|sensitive areas
+The shape of relief depends on|Extent and depth of the area|Patient age|Tooth material|Type of articulator|الشكل
+Relief appears on the cast as an|Elevation|Depression|Undercut|Hole|cast vs denture
+With plaster impression, direct relief is done by|Scraping the final impression|Adding tin foil to the mouth|Grinding teeth|Boxing|direct relief
+Automatic relief is obtained by|Selective pressure impression|Deflasking|Finishing|Stock tray|automatic relief
+Post dam appears in the denture as an|Elevation|Depression|Notch|Hole|cast vs denture
+The primary function of the posterior palatal seal is|Retention|Aesthetics|Mastication|Speech training|الوظيفة الأساسية
+PPS prevents|Food getting under the base|Tooth wear|Cheek biting|Bone formation|الوظيفة
+PPS reduces gagging because it is|Inconspicuous to the tongue|Very thick|Rough|Short of the hard palate|gagging
+The posterior termination extends between the|Two hamular notches|Two mental foramina|Two premolars|Two frena|الحدود
+The anterior part of the soft palate is|Immovable|Movable|Bony|Absent|soft palate
+The vibrating line is located by asking the patient to say|Ah|S|TH|F|طريقة التحديد
+Width of the seal depends on|Soft palate curvature and activity|Shade|Ridge height|Age only|width
+Class I allows a seal area that is|Broad|Narrow|Absent|Medium|classes
+Class III has|Sharp curvature and narrow seal|Gentle curvature and broad seal|Medium width|No seal|classes
+In the conventional approach the marks transfer to the|Resin or shellac tray|Stock tray lid|Face bow|Flask|conventional
+The fluid wax technique is done at the time of|Final impression|Delivery|Flasking|Primary impression|التوقيت
+Which pair describes relief and post dam on the finished denture?|Relief is a depression and post dam an elevation|Relief is an elevation and post dam a depression|Both are elevations|Both are depressions|عكس بعض
+On the master cast, how do relief and post dam areas look?|Relief raised and post dam grooved|Relief grooved and post dam raised|Both raised|Both grooved|الكاست عكس الطقم
+A plaster final impression needs midline relief. What is done?|Scrape the impression so the cast is raised there|Add wax to the impression so the cast is hollow there|Stick tin foil on the study cast|Grind the finished palate only|scraping يدي raised area
+An elastic impression was used. How is direct relief done?|Tin foil sealed over the master cast|Tin foil sealed over the study cast|Scraping the elastic impression|Carding wax on the tray|master مش study
+Which relief needs no work on the cast or impression afterwards?|Automatic relief by selective pressure|Direct relief with tin foil|Direct relief by scraping|Surgical relief|بيتعمل وقت الـ impression
+Which group is entirely sensitive areas?|Incisive papilla, mental foramen, thin wiry ridge|Median raphe, mental foramen, incisive papilla|Torus palatinus, palatine rugae, wiry ridge|Sharp mylohyoid ridge, incisive papilla, mental foramen|متخلطش hard بـ sensitive
+Which group is entirely hard bony areas?|Median raphe, torus mandibularis, sharp mylohyoid ridge|Median raphe, incisive papilla, torus palatinus|Genial tubercle, mental foramen, torus palatinus|Rugae, torus mandibularis, median raphe|دخيلة واحدة تكفي
+What is the primary function of the posterior palatal seal?|Retention|Preventing food entry|Reducing gagging|Compensating dimensional change|كلها وظائف بس واحدة primary
+How does the seal increase retention?|It boosts the effect of atmospheric pressure|It increases muscle force on the base|It adds weight to the denture|It raises the occlusal plane|atmospheric pressure
+Why is the seal narrow at the middle?|Posterior nasal spine|Incisive foramen|Fovea ducts|Buccinator fibres|عظمة في النص
+Which describes the shape of the seal from middle to notch?|Narrow, then wide, then narrow again|Wide, then narrow, then wide|Uniform throughout|Narrow, becoming steadily wider|تلات مراحل
+A soft palate drops sharply from the hard palate. What seal is expected?|Narrow area, Class III|Broad area, Class I|Medium area, Class II|Broad area, Class III|الانحناء الحاد
+Which soft palate is most favorable and why?|Class I, gentle curve gives a broad seal area|Class III, sharp curve gives a deep broad area|Class II, medium curve gives the widest area|All classes give equal area|Class I
+Depth and width of the seal depend respectively on|Tissue compressibility, then palate curvature and activity|Palate curvature, then tissue compressibility|Tooth size, then lip length|Ridge height, then patient age|متعكسهمش
+Which method records functional displacement of the soft palate?|Fluid wax technique|Conventional approach|Direct relief|Boxing|fluid wax
+In the conventional approach, what is the correct transfer order?|Mouth, then tray, then master cast|Master cast, then tray, then mouth|Mouth, then study cast, then tray|Tray, then mouth, then flask|انتقال العلامة
+Which pairing is correct?|Indelible pencil with conventional and carding wax with fluid wax|Carding wax with conventional and pencil with fluid wax|Tin foil with conventional and shellac with fluid wax|Pencil with both methods only|ربط الأداة بالطريقة
+A patient gags and food collects under the upper denture. Which feature should be checked first?|Posterior palatal seal|Labial frenum notch|Incisive papilla relief|Canine line|الاتنين من وظائف PPS
+Why is Ah used clinically?|It shows where the movable soft palate begins|It moves the tongue out of the way|It shows the condyle axis|It measures vertical dimension|vibrating line
+Which is NOT a listed function of relief?|Sealing the posterior border|Compensating for bone resorption|Patient comfort|Denture stability for a long time|الـ seal وظيفة PPS`,
+5:`A use of the trial base is to|Carry the occlusion rims|Pour the impression|Cure the resin|Separate the cast|الاستخدام
+The trial base also checks|Accuracy of the final impression|Saliva flow|Tooth wear|Shade|الاستخدام
+A requirement of a trial base is|Rigidity|Flexibility|Roughness|Uneven thickness|المتطلبات
+A temporary base material is|Shellac|Heat cure acrylic|Cast metal|Chrome cobalt|temporary
+A permanent base material is|Heat cure acrylic|Base plate wax|Shellac|Cold cure acrylic|permanent
+Resin bases are better than shellac in|Accuracy and strength|Lower cost only|Softening by heat|Flexibility|مقارنة
+A disadvantage of a permanent trial base is|Extra shrinkage on second processing|Poor fit|Low strength|No retention|العيوب
+Before stabilising, the master cast is covered with|Tin foil|Wax teeth|Oil of cloves|Pumice|stabilization
+Rims also give support to|Lips and cheeks|Condyles|Soft palate|Flask|الاستخدام
+The midline is marked on the|Occlusion rim|Flask|Special tray|Stock tray|lines
+The canine lines indicate tooth|Width|Length|Material|Shade|lines
+The most common rim material is|Wax|Compound|Plaster and pumice|Metal|most common
+Plaster and pumice rims are used in|Functional chew-in|Gothic arch only|PPS|Boxing|الأشكال
+Anterior rim height is|20-22 mm|10-12 mm|30-32 mm|4-6 mm|قياسات
+Anterior rim width is|4-6 mm|8-12 mm|1-2 mm|15 mm|قياسات
+The lower posterior rim should not exceed the|Retromolar pad level|Mental foramen|Incisive papilla|Hamular notch|الحدود
+A trial base must be|Well adapted and smooth|Loose and rough|Warped|Thick and sharp|المتطلبات
+Which is NOT a temporary base material?|Cast metal|Shellac|Swaged tin|Base plate wax|استثناء
+Swaged tin is classed as a|Temporary base|Permanent base|Rim material|Separating tray|تصنيف
+Stabilisation of recording bases improves their|Fit on the ridge|Colour|Weight only|Taste|الهدف
+A trial base rocks on the cast and jaw records keep changing. Which treatment fits the lecture?|Tin foil on the master cast then ZnO eugenol reline|Impression compound on the study cast then plaster reline|Wax over the occlusion rim then reheating|Grinding the base over the crest|stabilization
+Which advantage and drawback belong to a permanent heat-cured base?|Shows final retention early but shrinks again when teeth are added|Is easy to remove but shows nothing about retention|Is cheap but cannot carry teeth|Needs no cast but is very flexible|ميزة وعيب مع بعض
+Which list is entirely temporary bases?|Shellac, swaged tin, cold cure acrylic|Shellac, heat cure acrylic, wax|Vacuum PVA, cast metal, swaged tin|Cold cure acrylic, chrome cobalt, wax|cold cure temporary وheat cure permanent
+Which is NOT a listed advantage of resin bases over shellac?|Softening easily in the flame|Accurate fit|High strength|Dimensional stability|العكس ده عيب
+Which mark on the rim chooses tooth width?|Canine lines|High lip line|Low lip line|Midline|width
+Which marks choose tooth length?|High and low lip lines|Canine lines|Midline only|Posterior rim edges|length
+A wax rim is 22 mm high and 10 mm wide. Which region does this fit?|Height of anterior with width of posterior, so it is wrong for one site|A correct anterior maxillary rim|A correct posterior maxillary rim|A correct posterior mandibular rim|20-22 و4-6 قدام، 18-20 و8-12 ورا
+Which set is correct for the anterior rim?|Height 20-22 mm and width 4-6 mm|Height 18-20 mm and width 4-6 mm|Height 20-22 mm and width 8-12 mm|Height 18-20 mm and width 8-12 mm|4 أرقام
+Which set is correct for the posterior maxillary rim?|Height 18-20 mm and width 8-12 mm|Height 20-22 mm and width 8-12 mm|Height 18-20 mm and width 4-6 mm|Height 8-12 mm and width 18-20 mm|متعكسهمش
+What limits posterior height of the lower rim?|It should not exceed the retromolar pad level|It should equal the anterior height|It should reach the hamular notch|It should cover the mental foramen|landmark مش رقم
+Which rim is used for graphic tracing?|Modeling compound|Wax|Plaster and pumice|Shellac|كل rim لطريقة
+Which rim suits the functional chew-in technique?|Plaster and pumice|Modeling compound|Base plate wax|Cold cure acrylic|chew-in محتاج يتبري
+Which requirement relates to undercuts?|The base is relieved from them|The base engages them for retention|They are filled with metal|They are left sharp|عشان ميكسرش الكاست
+Which is a use of the trial base rather than the rim?|Checking accuracy of the final impression|Marking the canine lines|Supporting lip fullness|Showing the occlusal height|القاعدة والـ rim
+Which is a use of the rim rather than a requirement of the base?|Support for lips and cheeks|Uniform thickness|Rigidity|Cleanliness|uses vs requirements
+The palate of a trial base is 5 mm thick. Which value was expected?|2 mm|1 mm|4 mm|6 mm|2 mm
+Which is the most common temporary and permanent base respectively?|Cold cure acrylic then heat cure acrylic|Heat cure acrylic then cold cure acrylic|Shellac then cast metal|Base plate wax then chrome cobalt|متعكسهمش
+A base is relined with ZnO eugenol to stabilise it. What protects the master cast during this?|Tin foil|Molten wax|Monomer|Dental stone|stabilization
+Why does warping of a base matter at jaw relation?|The record will not seat the same in mouth and on cast|The wax changes shade|The hinge axis moves|The teeth become porcelain|rigid
+Which statement about rim forms is correct?|Rims may be free hand or ready made, wax being most common|Rims must be ready made compound|Rims are only of metal|Rims are free hand plaster in every case|types وforms`,
+6:`The face bow records the relation of the maxilla to the|Hinge axis of the mandible|Lower lip|Hyoid bone|Tongue|الوظيفة
+The face bow transfers this relation to the|Articulator|Flask|Special tray|Study model base|الوظيفة
+The kinematic face bow locates the|Exact axis of rotation|Arbitrary axis only|Occlusal plane only|Midline|الدقة
+The maxillary face bow is also called|Ear face bow|Kinematic bow|Mandibular bow|Gothic bow|التسمية
+The bite fork is prepared before insertion by|Heating|Freezing|Painting monomer|Oiling|الطريقة
+The ear bow takes its reference from the|External auditory meatus|Outer canthus|Ala of nose|Chin|ear bow
+The primary function of an articulator is to|Act as the patient in their absence|Cure the denture|Record impressions|Polish teeth|الوظيفة
+Articulators here are classified by the|Records accepted|Colour|Weight|Manufacturer|التصنيف
+A simple hinge articulator accepts|Centric occluding relation only|Protrusive record|Lateral records|Face bow and lateral|records
+Its movements are|Opening and closing only|All excursions|Lateral only|Protrusion only|الحركة
+The mean value articulator has a condylar path that is|Fixed|Fully adjustable|Absent|Set by lateral records|المميز
+Bonwill triangle is used to mount the|Upper cast|Lower cast|Wax rim only|Trial teeth|mounting
+Bonwill triangle is|Equilateral|Right angled|Isosceles only|Irregular|الشكل
+Its anterior point is the|Lower incisors contact point|Incisive papilla|Chin|Upper canine|النقاط
+The extra record in a semi-adjustable type is|Protrusive|Right lateral|Left lateral|Impression|records
+The protrusive record adjusts the|Horizontal condylar path|Incisor shade|Vertical dimension|Midline|records
+In Hanau's formula L means|Lateral condylar path|Lip line|Length of tooth|Lingual flange|معادلة
+A fully adjustable example is|Hanau kinoscope|Gysi simplex|Gariot|Hanau model H|أمثلة
+The left lateral record adjusts the|Right lateral condylar path|Left lateral condylar path|Horizontal path|Midline|عكس الاتجاه
+If H is 40 degrees, L equals|17 degrees|20 degrees|12 degrees|25 degrees|مسألة
+A patient leaves and the technician must reproduce jaw movements. Which device serves as the patient?|Articulator|Face bow|Bite fork|Fox guide|الوظيفة الأساسية
+Which device records the maxilla to hinge axis relation and which receives it?|Face bow records, articulator receives|Articulator records, face bow receives|Bite fork records, flask receives|Fox guide records, face bow receives|transfer
+An exact hinge axis is required. Which instrument?|Kinematic face bow|Ear face bow|Bonwill triangle|Simple hinge articulator|exact مش arbitrary
+Which part belongs to the maxillary bow, not the kinematic bow?|Bite fork|Chin clamp|Lower block fixation|Pointed condylar rods on a mandibular clamp|بيتثبت على أنهي فك
+Where does the ear bow take its arbitrary reference?|External auditory meatus|Lower incisor contact|Infra-orbital foramen only|Angle of mandible|ear bow
+Only a centric occluding record is taken. Which articulator accepts exactly that?|Gariot simple hinge|Gysi simplex|Hanau model H|Hanau kinoscope|أقل جهاز
+Which records does the mean value articulator use?|Face bow or Bonwill, plus centric occluding record|Protrusive and right lateral records|Centric record and both lateral records|Protrusive record only|upper ثم lower
+What does Hanau model H add over Gysi simplex?|A protrusive record to set the horizontal path|Lateral records to set both lateral paths|A fixed condylar path|A screw at the back|الفرق
+A protrusive record gives H of 24 degrees. What is L by Hanau's formula?|15 degrees|20 degrees|3 degrees|36 degrees|24/8 + 12
+Lateral guidance was set at 17 degrees by the formula. What was H?|40 degrees|32 degrees|48 degrees|24 degrees|اعكس المعادلة
+The dentist wants to set the left lateral condylar path directly from a record. Which record?|Right lateral record|Left lateral record|Protrusive record|Centric record|العكس
+Which record mounts the lower cast?|Centric occluding relation record|Face bow record|Protrusive record|Lateral record|upper بالـ facebow
+What is Bonwill's triangle?|4 inch equilateral from condyles to lower incisor contact|8 inch equilateral from condyles to glabella|4 inch triangle from condyles to upper canines|8 inch sphere touching all cusps|متخلطش مع Monson
+Which articulator has a fixed condylar path?|Gysi simplex|Hanau model H|Hanau kinoscope|None of the listed types|mean value
+Which articulator adjusts horizontal but estimates lateral paths by formula?|Semi-adjustable|Fully adjustable|Mean value|Simple hinge|L محسوبة
+Which part belongs to the clamp system of the kinematic face bow?|A fitting under the chin that holds the lower block|A bite fork on the upper block|An infra-orbital pointer|An ear piece in the external meatus|mandibular bow
+How is the bite fork placed?|Heated, centred and parallel to the occlusal plane|Cold, placed parallel to the sagittal plane|Painted with monomer and set on the palate|Placed on the lower ridge behind the pad|3 شروط
+Which statement is wrong?|A simple hinge articulator reproduces lateral movements|A face bow is caliper-like|A kinematic bow is mandibular|An articulator represents the TMJ|open and close بس
+Arrange articulators by increasing number of records accepted.|Gariot, Gysi simplex, Hanau H, Hanau kinoscope|Gysi simplex, Gariot, Hanau kinoscope, Hanau H|Hanau H, Gariot, Gysi simplex, Hanau kinoscope|Gariot, Hanau H, Gysi simplex, Hanau kinoscope|الترتيب
+Which pointer may be added to the maxillary face bow?|Infra-orbital pointer|Mental pointer|Gonial pointer|Canine pointer|modification`,
+7:`The two basic mandibular movements are|Rotation and translation|Flexion and extension|Elevation and rotation only|Gliding and biting|أساسيات
+Rotation occurs between the|Condyle head and lower surface of disc|Disc and eminence|Teeth|Ramus and disc|المكان
+Rotation happens in which compartment?|Lower|Upper|Both equally|Neither|compartment
+Any mandibular movement starts with|Rotation|Translation|Bennett shift|Protrusion|البداية
+Condyles rotate around the hinge axis during|Early opening and late closing|Late opening only|Protrusion only|Chewing only|التوقيت
+Border movements are|Maximum and repeatable|Random and not constant|Only during speech|Impossible to record|border
+Which is NOT a basic listed movement?|Intrusive|Protrusive|Retrusive|Lateral|استثناء
+ICP stands for|Intercuspal position|Incisal contact path|Internal condylar path|Inter condyle point|اختصار
+Horizontal condylar path inclination varies|Between people and between sides|Never|Only with shade|Only in children|اختلاف
+Another factor in the condylar path is|Articular disc thickness|Tooth material|Lip length|Saliva|العوامل
+Sagittal plane tracing gives|Posselt's envelope of motion|Gothic arch|Curve of Wilson|Christensen gap|tracing
+Horizontal plane tracing gives|Gothic arch|Posselt figure|Monson sphere|Incisal angle|tracing
+More vertical overlap gives|Greater incisal angle|Smaller angle|No change|Zero angle|علاقة
+The curve of Spee starts from the|Lower canine|Upper molar|Lower central|Condyle|Spee
+The curve of Spee ends at the|Anterior border of the ramus|Chin|Glabella|Incisive papilla|Spee
+The curve of Wilson for mandibular teeth is|Concave|Convex|Straight|Angular|Wilson
+Monson's sphere diameter is|8 inches|4 inches|12 inches|2 inches|Monson
+The center of Monson's sphere is at the|Glabella|Chin|Tragus|Nasion of mandible|Monson
+Christensen's phenomenon appears during|Protrusion|Rest|Swallowing|Opening only|Christensen
+Christensen's effect on dentures is|Dislodgement and less stability|Better retention|No effect|More saliva|التأثير
+The mouth begins to open with the condyle only rotating. Where is the movement?|Lower compartment, between condyle and disc|Upper compartment, between disc and eminence|Upper compartment, between condyle and disc|Lower compartment, between disc and eminence|ربط المكان بالحركة
+Which moves as one unit during translation?|Condyle and disc|Disc and eminence|Condyle and eminence|Fossa and disc|unit
+The mandible moves to the right. Which is the working side condyle and what does it mainly do?|Right condyle, rotates about a vertical axis|Left condyle, rotates about a vertical axis|Right condyle, translates like the left|Left condyle, stays completely still|working side هو ناحية الحركة
+In the same right movement, what happens to the left condyle?|It translates forward|It rotates about a vertical axis only|It moves backward into the fossa|It shows the hinge rotation only|non-working
+Which side shows Bennett shift as the lecture defines it?|Related to the working condyle in lateral movement|Related to both condyles in opening|Related to incisors in protrusion|Related to the non-working condyle at rest|lateral bodily shift
+Which movements are repeatable and therefore useful as references?|Border movements|Intra-border movements|Chewing strokes|Speech movements|max وثابتة
+Which tracing and plane are correctly matched?|Gothic arch in horizontal plane|Posselt figure in horizontal plane|Gothic arch in sagittal plane|Curve of Spee in horizontal plane|تطابق
+On a Gothic arch tracing the apex shows|Centric relation|Maximum protrusion|Extreme right position|Maximum opening|apex
+Vertical overlap increases and horizontal overlap stays. The incisal angle|Increases|Decreases|Stays the same|Becomes zero|أعلى overbite
+Horizontal overlap increases and vertical stays. The incisal angle|Decreases|Increases|Stays the same|Equals the condylar angle|overjet
+Which combination gives the steepest incisal angle?|Large overbite with small overjet|Small overbite with large overjet|Large overbite with large overjet|Small overbite with small overjet|اجمع العلاقتين
+Flat wax rims protrude and a gap opens at the back. What is it and why care?|Christensen's phenomenon, it destabilises dentures|Bennett movement, it widens the arch|Free way space, it aids speech|Overjet, it improves retention|الاسم والأهمية
+Which curve is anteroposterior?|Curve of Spee|Curve of Wilson|Incisal angle|Gothic arch|اتجاه المنحنى
+Which curve runs side to side through the first molars?|Curve of Wilson|Curve of Spee|Posselt envelope|Bennett path|Wilson
+Which is correct for Wilson's curve?|Concave for lower teeth and convex for upper|Convex for lower teeth and concave for upper|Concave for both arches|Flat for both arches|متعكسهمش
+Monson differs from Bonwill in that Monson is|A sphere of 8 inch diameter centred at glabella|A triangle of 4 inch sides|A sphere of 4 inch diameter centred at the chin|A triangle of 8 inch sides|رقم وشكل
+The compensating curve on a denture combines|Spee and Wilson|Spee and Gothic arch|Wilson and Bennett|Monson and Posselt|تجميعة
+Which does NOT affect the horizontal condylar path?|Shade of the teeth|Shape of the glenoid fossa|Thickness of the disc|Extent of protrusion|عوامل
+Which statement on condylar inclination is true?|It may differ between right and left in one person|It is identical in all adults|It is fixed by the articulator brand|It equals the cusp angle|side to side
+Rotation around the terminal hinge axis occurs during|Early opening and late closing|Late opening and early closing|Full protrusion|Extreme lateral excursion|التوقيت`,
+8:`Jaw relations are divided into|Horizontal and vertical|Sagittal and oral|Primary and secondary|Fixed and removable|التقسيم
+Centric relation is a|Bone to bone relation|Tooth to tooth relation|Lip to tooth relation|Tooth to ridge relation|CR
+Eccentric relations include|Protrusive and lateral|Rest and occlusion|CR and CO|Vertical only|eccentric
+VDO is measured with teeth|In centric occlusion|Apart at rest|Protruded|Removed|VDO
+If VDR is 70 mm and free way space 3 mm, VDO is|67 mm|73 mm|70 mm|64 mm|مسألة
+A short term variable affecting VDR|Head position|Age|Attrition|Loss of periodontal ligament|variables
+Also a short term variable|Stress|Tooth wear|Old age|Extraction|variables
+High VDO causes|Clicking of teeth|Angular cheilitis|Collapsed face|Overclosure|high VDO
+High VDO effect on bone|Faster resorption|Bone gain|Stops resorption|None|high VDO
+Low VDO causes|Angular cheilitis|Clicking|Strained lips|Gagging from bulk|low VDO
+Low VDO may cause biting of|Cheek, lip or tongue|Nails only|Palate only|Nothing|low VDO
+The anterior occlusal plane is parallel to the|Interpupillary line|Ala-tragus line|Canthus-tragus line|Midline|plane
+A tool to check the occlusal plane is|Fox guide|Willis gauge|Bite fork|Spatula|أدوات
+The first step of recording jaw relations|Check record bases|Select teeth|Mount the lower cast|Eccentric records|الترتيب
+The mandibular cast is mounted after|Recording COR|Selecting teeth|Try-in|Curing|الترتيب
+The terminal hinge axis method uses the|Kinematic face bow|Ear bow|Fox guide|Willis gauge|الطرق
+Eccentric records are used to|Adjust condylar guides|Set the VDR|Select shade|Box impressions|eccentric
+An advantage of the extraoral tracer|Visible and magnified|Hidden|Smaller tracing|No plate needed|tracers
+If record bases touch, mounting will be|Incorrect|More accurate|Unaffected|Faster|قبل التثبيت
+Rim contour is checked to give|Proper lip support|Tooth shade|Saliva control|Faster curing|الفحص
+VDR is 68 mm and the rims meet at 67 mm. What is expected?|Clicking of teeth since the free way space is too small|Angular cheilitis since the face is overclosed|Cheek biting since rims are too far apart|No problem since the space is normal|68-67 = 1 mm
+VDR is 70 mm and VDO was set at 62 mm. Which complaint fits best?|Angular cheilitis|Clicking of teeth|Strained separated lips|Gagging from lack of space|8 mm يعني VDO واطي
+VDR is 66 mm. Which VDO gives an acceptable free way space?|63 mm|66 mm|69 mm|58 mm|VDR ناقص 2 إلى 4
+A record has VDO 64 mm and free way space 3 mm. What was VDR?|67 mm|61 mm|64 mm|70 mm|VDR = VDO + FWS
+Which complaint belongs to high VDO, not low VDO?|Accelerated ridge resorption with soreness|Angular cheilitis|TMJ pain with collapsed face|Cheek biting|ميز العمودين
+Which complaint belongs to low VDO, not high VDO?|Cheek, lip or tongue biting|Clicking during speech|Incompetent lips|Difficulty swallowing with gagging|overclosure
+Which appears under both high and low VDO?|Loss of biting efficiency|Clicking of teeth|Angular cheilitis|Obliterated free way space|المشترك
+The mandible is at its most retruded unstrained position but no teeth contact. Which term fits?|Centric relation|Centric occlusion|Centric occluding relation|Vertical dimension of occlusion|عظم لعظم
+Centric relation recorded at the established VDO is called|Centric occluding relation|Centric occlusion|Eccentric relation|Physiologic rest position|COR
+Why is centric relation useful when no teeth remain?|It is a bone to bone relation independent of teeth|It depends on cusp contacts|It changes with every meal|It is measured on the lips|مستقل عن الأسنان
+The patient tilts the head back while VDR is measured. What type of error source is this?|Short term variable|Long term variable|Processing error|Constructional fault|head position
+Which pair is both long term variables?|Loss of periodontal proprioception and age|Respiration and stress|Head position and age|Stress and attrition|short vs long
+What is the correct order?|Check bases, set occlusal plane, mount upper, find VDO, record COR, mount lower|Check bases, record COR, find VDO, mount upper, set plane, mount lower|Find VDO, check bases, mount lower, record COR, mount upper, set plane|Set plane, mount lower, find VDO, check bases, mount upper, record COR|الترتيب
+Eccentric records are taken after mounting the lower cast in order to|Adjust the condylar guides|Fix the vertical dimension|Select the tooth shade|Check the post dam|eccentric
+Which method uses a kinematic face bow?|Terminal hinge axis method|Wax wafer method|Graphic tracing|Chew-in method|ربط
+The casts touch posteriorly during mounting. What should be concluded?|The mounting will be incorrect|The VDO is automatically correct|Contact improves stability|Only the face bow needs changing|wax rims بس
+Which occlusal plane references are correct, anterior then posterior?|Interpupillary then ala-tragus|Ala-tragus then interpupillary|Canthus-tragus then ala-tragus|Interpupillary then canthus-tragus|متعكسهمش
+The upper rim shows 6 mm below the resting lip. What should be done?|Reduce it to 1-2 mm below the lip|Add wax to reach 8 mm|Raise it 5 mm above the lip|Leave it, this is ideal|1-2 mm
+Why choose an extraoral tracer?|The tracing is visible and magnified|It is hidden inside the mouth|It needs no record base|It measures shade|مميزاته
+Which is a tooth relationship rather than a jaw bone relationship?|Centric occlusion|Centric relation|Rest position of mandible|Protrusive condyle position|teeth`,
+9:`Artificial tooth selection is divided into|Anterior and posterior|Primary and secondary|Fixed and movable|Acrylic and wax|التقسيم
+Width of six upper anteriors compared with bizygomatic width|Slightly less than one third|One half|One quarter exactly|Equal|width
+Canine lines mark the corners of the mouth with lips|At rest|Wide open|Pursed|Biting|canine lines
+The high lip line shows tooth|Length|Width|Shade|Material|length
+The upper incisor shape relates to the|Arch shape|Flask shape|Tongue size|Ear shape|shape
+Parallel facial lines mean the face is|Square|Tapered|Ovoid|Round|face
+Diverging or curved lines mean|Ovoid|Square|Tapered|Narrow|face
+Female teeth are usually|Rounder|Squarer|Longer only|Darker|gender
+Shade selection depends on|Age and complexion|Arch size|Cusp angle|Ridge height|shade
+The strongest colour is at the|Neck|Incisal edge|Cusp tip|Contact|shade
+With age teeth become|Darker|Lighter|Clear|Unchanged|shade
+Reducing buccolingual width helps to|Reduce forces on the ridge|Increase force|Lose cheek support|Raise VD|size
+Lower teeth should not be set on the ascending area because it|May dislodge the denture|Improves retention|Changes shade|Stops speech|inclined plane
+Anatomic teeth average cusp angle|33 degrees|20 degrees|0 degrees|45 degrees|cusp
+Non-anatomic teeth cusp angle|0 degrees|20 degrees|33 degrees|45 degrees|cusp
+Anatomic teeth are indicated with|Well developed ridges|Flat ridges|Cross bite|TMJ disorder|indications
+Compared with porcelain, acrylic has|Lower specific gravity|Higher specific gravity|More clicking|Mechanical bond|acrylic
+Acrylic teeth bond to the base|Chemically|Mechanically only|With pins only|With plaster|bond
+Porcelain preserves VD because it|Resists wear|Is soft|Is light|Is resilient|porcelain
+A short upper lip shows|More tooth|Less tooth|No tooth|Only molars|lip
+A patient has bizygomatic width of 135 mm. Which total width of six upper anteriors fits best?|About 44 mm|About 68 mm|About 34 mm|About 55 mm|أقل شوية من 135/3 = 45
+Which two lines when measured give the width of the six anteriors?|Canine lines|High lip lines|Midline and low lip line|Two lines in front of the tragus|width
+A patient's facial lines converge towards the chin. Which tooth form outline fits?|Tapered|Square|Ovoid|Flat and wide|الوجه
+A female patient with a flat profile needs anteriors that are|Rounder in outline with a flat labial surface|Squarer in outline with a curved labial surface|Rounder in outline with a curved labial surface|Squarer in outline with a flat labial surface|معلومتين مع بعض
+Which shade order from lightest is correct?|Centrals, laterals, canines|Canines, laterals, centrals|Laterals, centrals, canines|Centrals, canines, laterals|shade
+Which is true about tooth colour zones?|Neck is more deeply coloured and incisal edge more translucent|Neck is more translucent and incisal edge darker|Body is the most translucent part|All zones are identical|neck vs incisal
+A severely resorbed ridge with large interarch space. Which cusp form is indicated?|0 degree monoplane|33 degree anatomic|45 degree anatomic|Any steep cusp form|advanced resorption
+Well-developed ridges with normal relation. Which form is indicated by the lecture?|Anatomic|Non-anatomic|Cuspless with cross bite|Porcelain flat blades|anatomic
+Which patient is NOT a listed candidate for non-anatomic teeth?|Young patient with ideal ridges|Patient with TMJ disturbance|Patient with cross bite ridges|Patient with neuromuscular disorder|indications
+Why narrow the posterior teeth buccolingually?|Less force on the ridge and room for cheek and tongue control|More force to improve chewing|To remove cheek support|To raise the vertical dimension|هدفين
+A second molar is set on the slope behind the lower ridge. What is the risk?|Inclined plane forces dislodge the denture|The shade appears darker|The post dam opens|The hinge axis shifts|ascending area
+Posterior teeth length is chosen mainly by|Interarch distance|Bizygomatic width|Face shape|Lip mobility|length
+Flabby ridges and small interarch space. Which material and reason?|Acrylic, resilient and easy to adjust|Porcelain, resists wear|Porcelain, bonds chemically|Acrylic, never wears|اختيار وسبب
+Which property is correct for porcelain?|Mechanical union, high specific gravity, brittle|Chemical union, high specific gravity, resilient|Mechanical union, low specific gravity, brittle|Chemical union, low specific gravity, brittle|3 صفات
+Years later the vertical dimension has dropped. Which tooth material is more likely?|Acrylic, because it wears|Porcelain, because it wears|Porcelain, because it is resilient|Acrylic, because it bonds mechanically|wear
+A patient with a long upper lip and limited lip mobility will show|Less of the upper teeth|More of the upper teeth|The necks fully|Only posterior teeth|عاملين
+Which change increases upper tooth display?|Short lip or increased vertical height|Long lip or less lip mobility|Deeper overbite only|Darker shade|العوامل
+Deep overbite mainly affects display by showing|Less of the lower teeth|More of the lower teeth|More of the upper gingiva only|No change|overbite
+How much should upper incisal edges show below the resting lip?|2-3 mm|0 mm|5-6 mm|1 cm|at rest
+The lower anteriors are chosen mainly by|Matching the set of the upper anteriors|Measuring the retromolar pad|The patient's height|The flask size|matching set`,
+10:`Waxing up should conform with the function of|Lips, cheeks and tongue|Eyes and ears|Salivary ducts only|Condyles only|الهدف
+The waxed flange should generally be|Concave|Convex|Flat and thick|Sharp|flanges
+Labial flanges should provide|Lip support|Tongue space|Condyle guidance|Saliva|labial
+Concave buccal flanges aid|Retention and stability|Shade matching|Curing|Lisping|buccal
+Concavity directly beneath the teeth may|Let the tongue dislodge the lower denture|Improve retention|Stop lisping|Add strength|lingual
+Roots are simulated especially at the|Canine region|Molar region|Palate|Retromolar pad|roots
+A thick palate encroaches on|Tongue space|Lip space|Nasal bone|Cheek space|palate
+A thick palate turns S into|TH (lisping)|Whistling|F|M|speech
+Borders should reproduce the vestibule's|Length and width|Colour|Temperature|Saliva|borders
+Rugae may be added using|Prefabricated rugae|Porcelain|Metal wires|Plaster teeth|rugae
+Wax on the tooth surfaces should be|Completely removed|Left thick|Polished in|Coloured|finishing
+Attached gingiva has which appearance?|Stippled|Mirror smooth|Striped|Cracked|gingiva
+A drawback of stippling|More stains and calculus|Less natural look|Tooth fracture|Poor seal|stippling
+The aim for facial appearance is to be|Pleasing|Exaggerated|Collapsed|Strained|esthetics
+Which step follows waxing up?|Try-in|Primary impression|Deflasking|Follow up|sequence
+The muscle lying against the buccal flange is|Buccinator|Temporalis|Palatoglossus|Geniohyoid|buccal
+Peripheral seal depends mainly on|Border contour|Tooth shade|Stippling|Papilla colour|borders
+Lisping suggests|Thick palate|Thin palate|Short roots|Convex papilla|diagnosis
+An unstable lower denture due to tongue may come from|Concavity under teeth|Thin palate|Stippling|Rugae|problem
+The palate surface may carry|Rugae anatomy|Gingival stippling only|Occlusal cusps|Notches for frena only|anatomy
+A patient lisps on S sounds after try-in. What should be changed?|Thin the palate|Add wax to thicken the palate|Deepen the post dam|Stipple the labial flange|thick palate = lisping
+A patient whistles on S sounds. What is the cause and fix?|Palate under-waxed, add wax|Palate too thick, remove wax|Flange convex, hollow it|Teeth too dark, change shade|whistling
+The tongue keeps lifting the lower denture. Which contour is suspected?|Concavity directly beneath the lingual of the teeth|Concavity in the middle of the lingual flange|Convex gingival papilla|Thin upper palate|مكان الـ concavity
+Where should the lingual flange concavity be?|In the middle of the flange, not under the teeth|Directly under the teeth only|Along the whole border edge|There should be none anywhere|مكان دقيق
+Why are buccal flanges concave?|So buccinator lies against them and holds the denture|So masseter can lift the denture|So food collects and seals|So the frenum is covered|buccinator
+Which shapes are correct, flange then papilla?|Concave flange and convex papilla|Convex flange and concave papilla|Both concave|Both convex|متعكسهمش
+A bulky convex buccal flange is likely to|Help unseat the denture|Improve retention|Increase stippling|Improve S sound|seat vs unseat
+Which is both a benefit and a cost of stippling?|Less shine but more stain and calculus|More shine but less stain|Better seal but more lisping|Less calculus but weaker base|سلاح ذو حدين
+Borders are contoured to the length and width of the vestibule to achieve|A peripheral seal|A balanced occlusion|A lower cusp angle|A faster cure|seal
+Which root area needs most prominence?|Canine region|Central palatal region|Second molar region|Retromolar region|roots
+What is the aim of rugae reproduction?|Reduce the speech or adaptation disability in some cases|Increase denture weight|Replace the post dam|Improve stone expansion|rugae
+Which is true about the palate of the wax-up?|Thin and uniform to keep tongue space|Thick to give strength and tongue guidance|Uneven to copy bone|Concave under the teeth only|palate
+What should be on the tooth crowns after waxing?|No wax at all|A thin protective wax film|Stippling|A separating wax ridge|wax على السنان بيأثر على الـ bond
+Which is the best definition of waxing up?|Contouring trial bases to reproduce tissue form|Investing the denture in a flask|Removing wax with boiling water|Setting teeth on the articulator only|تعريف
+Which three structures' function should the contour conform to?|Lips, cheeks and tongue|Lips, condyles and palate|Tongue, masseter and frenum|Cheeks, gingiva and sinus|الثلاثة
+Wax left on the teeth may later cause|Teeth coming off the base|Nodules on the fitting surface|Sandy appearance|Crazing from cooling|ربط بشابتر الإصلاح
+Which labial flange aim is listed?|Proper lip support with pleasing appearance|Maximum thickness for strength|Room for masseter action|Stopping saliva flow|labial
+Which sound is most sensitive to palatal contour?|S|P|M|O|S
+A lingual flange is convex and bulky. What is the main problem?|Interference with tongue movement|Loss of lip support|Short peripheral border labially|Change in shade|tongue
+Which statement is false?|Waxed flanges should be convex to seat the denture|The palate should be thin|Borders should give a seal|Gingival papilla is convex|concave مش convex`,
+11:`The first processing stage is|Flasking|Packing|Curing|Polishing|sequence
+After wax elimination comes|Packing|Deflasking|Remounting|Flasking|sequence
+The knock-out plate is in the|Base of the flask|Lid|Ring|Press|flask
+The lid of the flask contains|Escape holes|A knock-out plate|Condyle rods|A screw clamp bar|flask
+The plaster mounting is saved for|Remounting after curing|Making a tray|Boxing|Relief|steps
+The cast is fixed first in the|Lower half of the flask|Lid|Press|Ladle|steps
+Plaster is cleaned from flask edges to allow|Metal to metal contact|Better colour|Faster wax melting|More monomer|steps
+The flask stays in the press until the|Initial set of stone|Denture is polished|Acrylic is dough|Wax is added|steps
+The jar is checked after|3 minutes|30 minutes|1 hour|10 seconds|packing
+The material is packed into the|Upper half of the flask|Lower half only|Lid holes|Special tray|packing
+During trial closure the resin is covered with|Plastic sheet|Tin lid wax|Paper tissue|Pumice|trial closure
+The bench press is closed slowly to|Let the resin flow|Melt the wax|Dry the stone|Cool teeth|trial closure
+The long curing cycle starts with|9 hours at 70 C|90 minutes at 100 C|30 minutes at 70 C|2 hours at 40 C|curing
+A cause of porosity|Rapid rise in temperature|Metal to metal contact|Proper dough|Slow cooling|porosity
+A cause of crazing|Rapid cooling|Long soaking of cast|Using tin foil|Slow heating|crazing
+A sandy appearance is caused by|Dry mix|Excess monomer only|Overpacking|Bad stone spatulation|sandy
+Evaporation of monomer gives|Sandy appearance|Nodules|Warped flask|Cracked stone|sandy
+Too much monomer may cause|Cracked or fractured teeth|Nodules|Sandy look|Loose flask|teeth
+Incomplete flask closure causes|Tooth movement|Nodules|Better fit|Stippling|tooth movement
+Refining occlusion after curing needs|Remounting|Boxing|A stock tray|Post damming only|sequence
+The cured denture shows porosity. Which single error would explain it?|Temperature raised too rapidly|Long curing at constant temperature|Complete metal-to-metal contact|Packing at dough stage|porosity
+Which fault can cause both porosity and crazing?|Rapid rise in temperature|Dry mix|Stone air bubbles|Delayed curing|المشترك
+The surface looks sandy. Which set of causes fits?|Dry mix, monomer evaporation, delayed curing|Sticky packing, rapid cooling, contamination|Plaster use, rapid pressure, open flask|Excess monomer, rapid heating, grease|sandy
+Small nodules appear on the denture base. Where did the fault start?|Stone mixing with trapped air|Monomer to polymer ratio|Cooling of the flask|Curing temperature|nodules
+Teeth moved after processing. Which change would have prevented it?|Using stone rather than plaster around the teeth|Using plaster rather than stone|Closing the press faster|Leaving the flask slightly open|tooth movement
+Which error causes cracked teeth?|Too much monomer|Dry mix|Air in the stone|Sticky packing|teeth
+Crazing without any heating error. Which causes remain?|Contamination or rapid cooling|Dry mix or delayed curing|Air bubbles or plaster|Incomplete closure or late packing|crazing
+To make 60 ml of polymer dough in the lecture ratio, how much monomer?|20 ml|10 ml|30 ml|180 ml|1:3 بالحجم
+The dough strings and sticks to the spatula. What happens if packed now?|Porosity may result|Nodules from stone|Better tooth bond with no risk|Sandy surface from dryness|sticky stage
+Which order is right for packing?|Dough, pack upper half, trial closure, trim, clamp|Pack sandy mix, clamp, trial closure, trim|Dough, clamp, cure, trim, trial closure|Trial closure, mix, pack, trim, clamp|الترتيب
+Why pack more than needed on first closure?|To make sure the whole mould is filled|To cool the flask|To create nodules|To avoid using a press|overpacking مقصود في trial
+Why is the press closed slowly?|To give the resin time to flow|To melt the wax|To evaporate monomer|To harden the stone|flow
+Which is the correct long curing cycle?|9 hours at 70 C then 100 C for 30 minutes|9 hours at 100 C then 70 C for 30 minutes|90 minutes at 70 C then ice cooling|30 minutes at 70 C then 9 hours at 100 C|الترتيب
+Why is the plaster mounting kept when splitting the cast?|For remounting to refine occlusion after curing|For pouring a new impression|For boxing|For making the special tray|remount
+Before the second pour, what must be applied to the first plaster portion?|Separating medium|Monomer|Cyanoacrylate glue|Molten wax|عشان الفلاسك يتفتح
+Why clean plaster from the flask edges?|To allow metal-to-metal contact|To improve shade|To let wax stay in the mould|To speed stone setting|وإلا porosity
+Which part of the flask has the knock-out plate?|Base|Ring|Lid|Press|parts
+Which sequence is correct?|Deflasking, remounting, occlusion balancing, polishing|Remounting, deflasking, polishing, balancing|Curing, remounting, deflasking, balancing|Deflasking, polishing, remounting, curing|آخر المراحل
+How is wax removed?|Boiling water for 5 minutes then opening the flask|Dry heat for 9 hours|Monomer painted on the wax|Cold water for 30 minutes|wax elimination
+Incomplete flask closure most directly causes|Tooth movement|Nodules|Stone air bubbles|Contamination|closure`,
+12:`Midline fracture in a new denture is often due to|Insufficient midline relief|Good balance|Thick teeth|Proper curing|fracture
+Repair of an old ill fitting denture should be followed by|Relining|Boxing|Waxing only|Nothing|relining
+Upper posterior teeth set outside the ridge cause|Midline fracture|Better seal|Less force|Gagging only|construction
+An inaccurate impression gives|Uneven support and stress|Stronger base|Better fit|Less stress|construction
+Rapid cooling after processing can|Lead to fracture|Strengthen the base|Improve shade|Stop porosity|processing
+A high labial frenum may require|A deep notch|A thick flange|Post dam|No denture|mouth cause
+Dropping the denture is a cause|Out of the mouth|In the mouth|Constructional|Processing|classification
+Fatigue fracture follows|Repeated midline flexing|One polishing|Cold storage|Shade change|fatigue
+Grease on teeth prevents|Bonding to the base|Curing of stone|Flask closing|Wax melting|debonding
+Also a cause of debonded teeth|Insufficient packing|Overfilling stone|Long polishing|High rim|debonding
+After cleaning, the parts are|Reassembled|Discarded|Boiled|Relined first|steps
+The fractured edges are|Widened and bevelled|Left sharp|Glued with wax only|Polished|preparation
+Advised resin for repairs|Cold cure|Heat cure only|Porcelain|Shellac|material
+Before adding repair resin the cut surfaces are painted with|Monomer|Vaseline|Plaster|Wax|steps
+The fractured area is waxed before making the|Index|Impression tray|Occlusion rim|Flask lid|steps
+A missing fractured part needs|A new impression with denture in mouth|No impression|A face bow|A spacer only|missing part
+Replacing posterior teeth requires|Remounting for occlusal correction|No check|Boxing|Relief only|teeth
+An anterior tooth repair is positioned with a|Labial plaster index|Gothic arch|Fox guide|Willis gauge|teeth
+The lecture's list of fracture causes includes|Premature contacts|Balanced occlusion|Adequate relief|Good fit|causes
+Midline fracture occurs most through flexing over|Hard areas of the palate|The lips|The retromolar pad|The buccal shelf|fracture
+A two-week-old upper denture splits in the midline. Mucosa is thin over the raphe and thick on the ridges. What is the best explanation?|Inadequate midline relief causing flexing|Acrylic teeth wearing down|A deep post dam|A short labial flange|new denture + اختلاف سمك
+A ten-year-old ill-fitting denture breaks. What should follow the repair?|Relining to prevent refracture|Stippling the flange|Changing to porcelain teeth|Deepening the frenal notch only|reline
+Which set contains only constructional faults?|Teeth off ridge, unbalanced articulation, rapid cooling|Teeth off ridge, dropping, clenching|Resorption, rapid cooling, cleaning pressure|Clenching, unbalanced articulation, dropping|التصنيف
+Which set contains only causes in the mouth?|Clenching, ridge resorption, high labial frenum|Dropping, clenching, resorption|Rapid cooling, high frenum, grinding|Cleaning pressure, resorption, premature contact|in vs out
+Why can a high labial frenum lead to fracture?|It needs a deep notch that weakens the denture|It thickens the flange too much|It blocks curing|It shortens the palate|deep notch
+Upper posterior teeth set buccal to the ridge lead to fracture because|Force acts outside the axis of the ridge|Force passes down the ridge axis|The palate becomes too thick|The resin absorbs less monomer|leverage
+How does an inaccurate impression cause fracture later?|Uneven support induces stress during chewing|It causes sandy resin|It detaches porcelain pins|It changes the long curing cycle|support
+Teeth came off cleanly without breaking. Which is a likely cause?|Wax or separating medium left on the teeth|Inadequate midline relief|Dropping onto the floor only|A large torus palatinus|debonding
+Why does packing very advanced dough allow teeth to debond?|Too little free monomer remains to unite with them|Too much monomer dissolves them|It traps air in the stone|It cools the flask rapidly|free monomer
+Why is cold cure resin advised for repair?|To minimise warpage of the old denture|To get the highest strength possible|To avoid any need for a cast|To change the shade|warpage
+Which repair sequence is correct?|Assemble, pour cast, bevel, wax up, index, add resin|Bevel, assemble, add resin, pour cast, index|Pour cast, assemble, add resin, bevel, wax|Assemble, add resin, bevel, pour cast, finish|الترتيب
+Before pouring the repair cast, what protects the cast and denture on separation?|Blocking out undercuts|Adding dovetails|Painting monomer|Making a plaster index|block out
+What is the purpose of dovetails?|Increase the joined surface area|Relieve the raphe|Record occlusion|Reduce the bond area|dovetails
+What is painted on cut surfaces before adding repair resin?|Monomer|Separating medium|Wax|Petroleum jelly|separating medium بيمنع الـ bond
+What does the plaster index do?|Holds the repair resin in the waxed shape|Records centric relation|Blocks the undercuts|Mounts the upper cast|index
+A flange fragment is lost. What is needed?|New impression with the denture in the mouth|Glueing the remaining edges|Only a face bow record|Relief on the study cast|missing part
+Replacing a lower molar differs from replacing an incisor because it needs|Remounting for occlusal correction|A labial plaster index only|No resin|Surgical relief|posterior
+A patient dropped the denture while cleaning. How is this classified?|Cause outside the mouth|Cause inside the mouth|Constructional fault|Processing fault|classification
+Which is NOT a listed cause of fracture?|A well balanced articulation|Premature contacts|Teeth off the ridge|Alveolar resorption|النفي
+Which heat-curing option gives a cleaner and faster repair?|Microwave activation|Longer water bath|Cold storage|Sunlight|heat cure`};
+const W=[
+`Define prosthetics, prosthesis and prosthodontics.|Prosthetics: the art and science of supplying artificial replacement for missing parts of the human body;Prosthesis: the artificial replacement of a missing part of the human body;Prosthodontics: the branch of dental science concerned with restoration of missing teeth and surrounding structures by artificial devices
+Define complete, partial and immediate denture.|Complete denture: a dental prosthesis that replaces the entire natural dentition and its associated structures;Partial denture: a dental prosthesis that replaces one or more of the natural teeth and its supporting structures;Immediate denture: a dental prosthesis constructed before extraction of teeth and inserted at the time of teeth removal
+Define denture border, flange and palatal plate.|Denture border: the point of contact between the impression surface and the polished surface;Denture flange: the vertical extension of the denture base from the cervical margin of the teeth to the denture border;Palatal plate: the horizontal extension resting on the palate;Labial flange: the portion of the denture related to the lip;Lingual flange: the portion of the denture related to the tongue
+Enumerate the objectives of a complete denture.|Restoration of mastication;Restoration of facial dimensions and contours;Restoration of speech;Restoration of the remaining natural tissues;Satisfaction and comfort of the patient
+Enumerate all steps of complete denture construction.|1. Examination and diagnosis (clinical);2. Primary impression (clinical);3. Pouring the study cast (lab);4. Construction of the special tray (lab);5. Secondary impression (clinical);6. Pouring the master cast (lab);7. Construction of the occlusion block / record block (lab);8. Recording jaw relation (bite registration) and selection of artificial teeth (clinical);9. Mounting the casts on the articulator (lab);10. Setting of teeth (lab);11. Waxing up (lab);12. Try-in (clinical);13. Flasking (lab);14. Wax elimination (lab);15. Packing acrylic resin (lab);16. Processing and curing (lab);17. Deflasking (lab);18. Delivery (clinical);19. Follow up (clinical)`,
+`Define the ala-tragus line and give its use.|Also called Camper's line;An imaginary line running from the ala of the nose to the tragus of the ear;It helps orientation of the posterior occlusal plane
+Define the vermilion border. What affects its amount?|It is the transitional epithelium between the mucous membrane of the lip and the skin of the face;Its amount depends on the bulk of the orbicularis oris muscle;The amount of labial alveolar bone;The alignment of the anterior teeth;After loss of teeth and resorption it drops inward;Proper modification of denture flanges and position of anterior teeth improve the appearance
+Enumerate the causes of angular cheilitis.|Prolonged edentulism;Denture with reduced vertical dimension;Vitamin B12 deficiency
+Enumerate the extra-oral landmarks.|Interpupillary line: imaginary line between the two pupils, orients the incisal plane;Ala-tragus (Camper's) line: from ala of nose to tragus, orients the posterior occlusal plane;Canthus-tragus line: from outer canthus to tragus, used for arbitrary location of condyles;Naso-labial sulcus: crease from ala of nose to corner of mouth, more prominent with aging;Vermilion border: transitional epithelium between lip mucosa and skin;Philtrum: diamond-shaped area at the center of the upper lip under the nose, flattened with tooth loss;Angle of the mouth: meeting point of upper and lower lips;Mento-labial sulcus: horizontal depression between lower lip and chin, indicates maxillo-mandibular relationship;Modiolus: meeting point of facial muscle fibres
+Define the modiolus and describe the effect of tooth loss on it.|It is the meeting point of facial muscle fibres;It is a depression below and distal to the angle of the mouth;After loss of teeth and bone resorption it drops inward;Loss of maxillary teeth deprives it of support;Proper denture construction restores it`,
+`Enumerate maxillary supporting landmarks.|Residual alveolar ridge: primary stress bearing area, covered by dense fibrous connective tissue;Maxillary tuberosity: rounded bony prominence behind and above the distal end of the ridge, helps retention and support;Median palatine raphe: thin mucoperiosteum over the median palatine suture, must be relieved;Incisive papilla: covers the incisive foramen, must be relieved, guides position of upper centrals (8-10 mm labial to it);Palatine rugae: secondary stress bearing area, associated with taste and speech;Torus palatinus: bony bulge in the midline, relieved if small and surgically removed if large;Fovea palatinae: two pits (ducts of minor salivary glands), denture extends 2 mm behind them
+Enumerate mandibular supporting landmarks.|Residual alveolar ridge: formed of cancellous bone, may become flabby with severe resorption;External oblique ridge: attachment of buccinator, guide for lateral end of the buccal flange;Buccal shelf: primary stress bearing area, parallel to occlusal plane with dense compact bone;Mental foramen: must be relieved to prevent numbness of the lower lip;Retromolar pad: pear-shaped soft tissue, covered by the denture as a shock absorber;Torus mandibularis: bony prominence lingual to premolars, relieved or surgically removed if large;Mylohyoid ridge: on the medial surface, from third molar region to near the midline;Genial tubercles: attachment of genioglossus and geniohyoid
+Enumerate maxillary limiting structures.|Labial frenum: V-shaped notch in the labial flange;Labial vestibule: orbicularis oris and superior incisive muscles limit flange length and thickness;Buccal frenum: notch to allow its movement;Buccal vestibule: related to buccinator, flange must extend into it;Hamular notch: determines the posterior limit of the upper denture;Vibrating (Ah) line: separates movable from immovable soft palate, posterior end of the upper denture
+Enumerate mandibular limiting structures.|1. Labial frenum: denture notched opposite to it;2. Labial vestibule: limits flange thickness and length;3. Buccal frenum: in premolar area, needs a notch;4. Buccal vestibule: related to buccinator, flange extends into it;5. Masseter influencing area (masseteric groove): distobuccal corner contoured to allow its action;6. Posterior end of retromolar pad: posterior limit of the lower denture;7. Palatoglossal arch (distolingual flange): overextension causes sore throat;8. Lingual pouch (S shape): helps retention of the lower denture;9. Mylohyoid muscle influencing area (internal oblique ridge);10. Sublingual salivary gland area: flange should not extend into it;11. Lingual frenum: V notch as it moves with the tongue
+What are the boundaries of the lingual pouch?|Posteriorly: palatoglossus muscle;Anteriorly: mylohyoid muscle;Medially: the tongue;Laterally: the medial aspect of the mandible`,
+`Define impression tray, dental impression and cast.|Impression tray: a device used to carry and control impression material while making an impression;Dental impression: a negative registration of the entire denture bearing area;Cast: a positive reproduction of the form of the tissues
+Compare primary and secondary impressions.|Primary purpose: record the dimensions of the arch. Secondary: record fine details;Primary tray: stock tray. Secondary: special tray;Primary is used to pour the primary (study) cast and construct the special tray;Secondary is used to pour the master cast, construct the trial denture base and complete the denture;Primary materials: impression compound, alginate;Secondary materials: plaster, ZnO and eugenol, rubber base
+Compare trays for dentulous, edentulous and partially edentulous patients.|A tray consists of a body (floor and flanges) and a handle;Dentulous: flat floor, long flanges, flat straight handle;Edentulous: rounded floor, short flanges, L-shaped handle;Partially edentulous, dentulous area: flat floor and high flanges;Partially edentulous, edentulous area: rounded floor and short flanges
+Enumerate advantages of a special tray.|Fits more accurately than a stock tray;Bulk of impression material is reduced, so fewer dimensional changes are expected;Less impression material is used;More comfortable for the patient
+Enumerate advantages of a wax spacer.|Provides space of even thickness, so any dimensional change in the impression is equal;With plaster impression material, the suitable thickness helps fractured pieces to be accurately assembled
+Define boxing, its aims and methods.|Building vertical walls around the impression periphery;Aim: produce the desired size and form of the cast base;Aim: preserve the borders of the impression;Method: wax bead boxing;Method: plaster and pumice boxing
+Enumerate final impression techniques.|Mucostatic (minimal pressure): records tissues at rest, used with flabby ridge;Mucocompressive (definite pressure): records tissues at function, used with firm healthy mucosa;Selective pressure: used with sharp or sensitive areas`,
+`Define relief and enumerate its functions.|Relief is the elimination or reduction of undesirable forces or pressure from specific areas under the denture base;Compensates for bone resorption;Keeps denture stability for a long time;Compensates for technical discrepancies;Gives comfort for the patient
+Enumerate the areas to be relieved.|Maxilla, hard: median palatine raphe, torus palatinus;Maxilla, sensitive: incisive papilla, prominent tuberosities, palatine rugae;Mandible, hard: torus mandibularis, prominent genial tubercle, sharp mylohyoid ridge;Mandible, sensitive: mental foramen, thin wiry ridge
+Enumerate the methods of relief.|Direct relief with plaster impression: scraping the final impression, which appears as a raised area in the cast;Direct relief with elastic impression: tin foil of desired thickness and shape sealed over the master cast;Automatic relief: obtained at the time of secondary impression by selective pressure technique
+Define post damming and posterior palatal seal.|Post damming: slight compression of soft tissue along the posterior palatal edge of the upper denture, at the junction of movable and immovable parts of the soft palate;Posterior palatal seal: soft tissue along the junction of hard and soft palate on which pressure within physiologic limit aids retention;It appears as an elevation in the denture and a depression in the cast
+Enumerate functions of the posterior palatal seal.|Retention (primary function) by increasing the effect of atmospheric pressure;Prevents food getting under the denture base;Inconspicuous to the tongue, so reduces the gagging reflex;Compensates for dimensional changes
+Classify the soft palate.|Class I: gentle curvature with minimal muscular activity, broad seal area;Class II: medium curvature, seal area of medium width;Class III: sharp curvature, narrow seal area
+Describe the techniques for placing the posterior palatal seal.|Conventional approach: the posterior vibrating line is marked with indelible pencil, the resin or shellac tray is seated so the marks transfer to it, then to the master cast;Fluid wax technique: uses carding wax (softens at mouth temperature) at the time of final impression and records functional displacement of the soft palate`,
+`Enumerate uses of the trial denture base.|Carries the occlusion rims;Jaw relations are recorded on it;Carries the teeth at the try-in stage;Checks the accuracy of the final impression
+Enumerate requirements of a trial denture base.|Easy to construct;Good fit and well adapted;Dimensional stability;Comfort;Uniform thickness;Rigid (not warped);Clean and smooth;2 mm thick at the palate, lingual flange not more than 1 mm over the ridge;Relieved from any undercuts
+Enumerate types of trial denture base.|Temporary: base plate wax;Temporary: shellac base plate;Temporary: self (cold) cure acrylic resin;Temporary: vacuum formed PVA;Temporary: swaged tin;Permanent: heat cure acrylic resin;Permanent: cast metal;Permanent: chrome cobalt metallic base;Permanent: chromium-nickel metallic base
+Give advantages and disadvantages of resin and permanent trial bases.|Resin over shellac: accurate fit to the cast, high strength, dimensionally stable;Permanent base advantage: gives a good idea about extension, retention and stability of the final denture;Permanent base disadvantage: additional shrinkage on second processing when teeth are added
+Enumerate uses of occlusion rims.|Registration of jaw relationship;Choice of artificial teeth: midline, high and low lip lines (length), canine lines (width);Setting up of teeth;Support for lip and cheek;Helps in proper try-in
+Enumerate forms and types of occlusion rims.|Wax occlusion rims (most common);Modeling compound rims (graphic tracing method);Plaster and pumice rims (functional chew-in technique);Types: free hand or ready made
+Give the rim dimensions.|Anterior height: 20-22 mm;Posterior height: 18-20 mm in maxilla, not exceeding the retromolar pad in mandible;Anterior width: 4-6 mm;Posterior width: 8-12 mm`,
+`Define face bow and give its uses.|A caliper-like device;Records the relationship between the maxilla and the rotational axis of the mandible;Transfers this relation from the patient to the articulator to orient the casts in the same relationship to its axis
+Enumerate parts of the kinematic (mandibular) face bow.|U-shaped bow;Clamp: attaches the bow to the mandible, fits under the chin and fixes the lower occlusion block;Universal joint: attaches the clamp to the bow;Two pointed condylar rods attached to the bow;Two screws to adjust the position of the condylar rods;It locates the exact axis of rotation of the condyles
+Enumerate parts and modifications of the maxillary (ear) face bow.|U-shaped bow;Bite fork attached to the bow by a universal joint and clamp;Graduated condylar rods;Infra-orbital pointer;Modification: face bow with infra-orbital pointer;Modification: ear bow, uses the external auditory meatus as reference to determine the arbitrary hinge axis
+Define articulator and give its primary function.|A mechanical device that represents the TMJ and jaw members, to which the casts are attached to simulate mandibular movements;Primary function: to act as the patient in the patient's absence
+Classify articulators according to the records accepted.|Simple hinge (Gariot): centric occluding relation only, opens and closes, screw at the back;Mean value / fixed condylar path (Gysi simplex): Bonwill triangle or face bow (upper cast) and centric occluding relation (lower cast);Semi-adjustable (Hanau model H): face bow or Bonwill, centric occluding relation and protrusive record (horizontal condylar path);Fully adjustable (Hanau kinoscope): face bow or Bonwill, centric occluding relation, protrusive record, right lateral record (adjusts left lateral path), left lateral record (adjusts right lateral path)
+What is Bonwill triangle?|A 4 inch (10 cm) equilateral triangle;Extends from one condyle to the other and joins the lower incisors contact point anteriorly;Used to mount the upper cast
+Write Hanau's formula.|L = H/8 + 12;L: lateral condylar path;H: horizontal condylar path;Used to adjust the lateral condylar guidance`,
+`Define the terminal hinge axis and the other axes of rotation.|Terminal (transverse) hinge axis: imaginary transverse line around which the condyles rotate during early opening and late closing;Vertical axis: in lateral excursion, passes through the rotating working side condyle;Sagittal axis (horizontal path): the side opposite to the direction of movement travels forward (protrusive)
+Compare rotation and translation.|Rotation: between the head of the condyle and the under surface of the disc (lower compartment);Translation: between the condyle-disc unit and the articular eminence (upper compartment);Any mandibular movement starts with rotation
+Enumerate the possible mandibular movements.|Closing;Opening;Protrusive;Retrusive;Lateral
+Define Bennett movement.|The lateral bodily shift of the mandible;Results from movement of the working condyle along the lateral inclines of the mandibular fossa;Occurs in lateral jaw movement
+Enumerate factors affecting the horizontal condylar path.|Shape of the glenoid fossa;Variation in thickness of the articular disc;Relation of the condyle to the disc during movement;Extent of mandibular protrusion;Its inclination varies between individuals and from side to side
+How are mandibular movements traced?|Sagittal plane: envelope of motion (Posselt's figure);Horizontal plane: Gothic arch tracing
+Define incisal path and incisal angle.|Incisal path: path taken by the incisal edges of lower incisors on the palatal surface of upper incisors;Incisal angle: angle between the incisal path and the horizontal plane;More vertical overlap gives a greater angle;More horizontal overlap gives a smaller angle
+Define overjet and overbite.|Overjet: horizontal distance between upper and lower anterior teeth;Overbite: vertical overlap of the lower teeth by the upper teeth
+Define the curves of Spee, Wilson, Monson and the compensating curve.|Spee: imaginary line touching the buccal cusps of mandibular teeth from the lower canine back to the anterior border of the ramus;Wilson: concave for mandibular and convex for maxillary teeth, drawn from left to right mandibular first molar;Monson: each cusp and incisal edge touches a segment of a sphere 8 inches (20 cm) in diameter with its center at the glabella;Compensating curve: Spee + Wilson
+Define Christensen's phenomenon.|A gap between the posterior ends of opposing flat occlusal rims when the mandible is protruded;No significant effect on natural teeth;Dislodges dentures and decreases their stability`,
+`Define centric relation, centric occlusion and centric occluding relation.|Centric relation: the most retruded unstrained position of the condyle in the glenoid fossa from which lateral movements can be performed at any degree of jaw separation (bone to bone);Centric occlusion: a teeth relationship;Centric occluding relation: the relation of maxilla and mandible in centric relation at the established vertical dimension of occlusion
+Define VDR, VDO and free way space.|VDR: vertical dimension of the face when the mandible is in rest position;VDO: vertical dimension of the face when teeth are in contact in centric occlusion;Free way space: distance between occluding surfaces of upper and lower teeth when the mandible is in a relaxed position;Free way space = VDR - VDO = 2-4 mm
+Enumerate variables affecting VDR.|Short term: position of the patient's head;Short term: respiration;Short term: stress situations;Long term: loss of proprioceptive impulses from the periodontal ligament;Long term: age (attrition)
+Enumerate effects of high VDO.|Inharmonious facial proportions (poor appearance);Flexor muscles in constant strain;Lips unnaturally separated and strained (incompetent lips);Free way space obliterated, so no comfortable resting position;Clicking of teeth during speech and mastication;Generalized soreness and pain of the residual ridge;Difficulty in swallowing and gagging;Loss of biting power and muscular fatigue;Interference with speech;Accelerated bone resorption
+Enumerate effects of low VDO.|Distorted facial appearance;Angular cheilitis;Pain in the TMJ;Cheek, lip or tongue biting;Inefficient biting power
+Enumerate the steps of recording jaw relations.|1. Check record bases: extension, retention, stability, lip support, posterior extension;2. Determine height and orientation of occlusal plane: 1-2 mm below lip at rest, anterior parallel to interpupillary line, posterior to ala-tragus line, using Fox guide;3. Mount the maxillary cast: face bow record or Bonwill triangle;4. Determine VDO: VDR - 2 mm, or Willis gauge;5. Equalize pressure of occluding surfaces;6. Record centric occluding relation;7. Mount the mandibular cast;8. Record eccentric relations and adjust condylar guides;9. Select artificial teeth;10. Adjust the horizontal condylar path angle
+Enumerate methods of recording centric occluding relation.|Wax wafer (check bite) technique;Graphic tracing method;Terminal hinge axis method (kinematic face bow);Functional generating path method
+Compare tracers and state precautions before mounting.|Types: intraoral and extraoral;Extraoral advantages: allows visualization and gives a magnified tracing;Before mounting only wax rim to wax rim contact;Casts should not contact;Record bases should not contact;Other contacts make the mounting incorrect`,
+`How do you select the size of anterior teeth?|Width: the six maxillary anteriors are slightly less than one third of the bizygomatic width;Canine lines are marked at the corners of the mouth with lips at rest, and the distance between them is measured with a flexible ruler;Length: affected by the space between the arches;Necks of upper anteriors overlap the ridge;Incisal edges show 2-3 mm below the upper lip at rest;High lip line represents the length of upper anteriors
+How do you select the shape of anterior teeth?|Arch shape (ovoid, tapered, square) relates to the shape of upper incisors;Face shape: parallel lines = square, converging to chin = tapered, diverging or curved = ovoid;Profile: flat profile needs a flat labial surface, curved profile needs a curved one;Gender: female teeth rounder, male teeth squarer
+What affects shade selection?|Patient's age;Hair and eye colour;General complexion;Patient's personal approval
+Enumerate facts considered during shade selection.|The neck has a more pronounced colour than the incisal edge;The incisal edge is more translucent than the body;Upper centrals are the lightest teeth, followed by laterals then canines;Posterior teeth are usually uniform in colour;Teeth darken with age
+How do you select the size of posterior teeth?|Bucco-lingual width: less than natural teeth to reduce forces on the ridge and help cheeks and tongue keep the denture in place, without losing cheek support;Anteroposterior, maxilla: distal of canine to the tuberosity prominence;Anteroposterior, mandible: distal of canine to the ascending area (before the retromolar pad);Length: depends on interarch distance
+Enumerate posterior tooth forms.|Anatomic: cusp angle 20-45 degrees (average 33), for normal ridge relation and well developed ridges;Modified anatomic (most common): 20 degrees;Non-anatomic (cuspless or monoplane): 0 degrees, flat occlusal surfaces
+Enumerate indications of non-anatomic teeth.|Cross-bite ridge relationship;TMJ disturbances;Nervous or hysterical patients or neuromuscular disorders;Advanced ridge resorption (increased interarch space)
+What affects the amount of upper teeth shown below the upper lip?|Length of upper lip: long lip shows less, short lip shows more;Mobility of upper lip: more mobility shows more;Vertical height of occlusion: increased height shows more;Overbite: deep overbite shows less of lower teeth
+Compare acrylic and porcelain teeth.|Specific gravity: acrylic low, porcelain high;Wear: acrylic wears easily, porcelain resists wear and preserves VD;Adjustment: acrylic easy, porcelain difficult;Resiliency: acrylic resilient, porcelain brittle;Sound: acrylic no clicking, porcelain clicks;Effect on tissues: acrylic harmless (shock absorber), porcelain harmful;Uses: acrylic for small interarch distance and flat or flabby ridges, porcelain for large interarch distance and well developed ridges;Union with base: acrylic chemical, porcelain mechanical;Direct heat: acrylic affected, porcelain not affected`,
+`Define waxing up and give its aims.|Contouring of the trial denture bases to reproduce the original form of tissues;To conform with the function of lips, cheeks and tongue;To produce a pleasing facial appearance
+Describe flange contours.|Flanges are concave rather than convex to aid seating the denture;Labial: concave, provides proper lip support;Buccal: concave to allow buccinator to lie against it, aids retention and stability;Lingual: concave in the middle so as not to interfere with tongue movement;No concavity directly beneath the teeth, or the tongue may dislodge the lower denture;Roots are contoured to simulate root prominence, especially at the canine region
+Describe waxing of the palate, borders and rugae.|Palate: thin and uniform so as not to encroach on tongue space;Borders: reproduce the length and width of the vestibule for a perfect peripheral seal;Rugae: reproduced in the waxed denture or prefabricated rugae are used;Copying rugae helps reduce disability in some cases;No wax is left on the teeth surface
+How does palatal waxing affect speech?|It mainly affects the S sound;Thick palate: S becomes TH (lisping);Insufficient waxing: S too sharp (whistling)
+Describe waxing of the gingiva.|Gingival papilla: convex;Attached gingiva: stippled appearance;Stippling reduces shiny appearance;But it increases stains and calculus deposits`,
+`Define processing and flasking.|Processing: converting a waxed trial denture into a full acrylic denture, finished and polished, ready to function in the mouth;Flasking: investing the cast with the waxed denture in a flask to make a sectional mould used to form the acrylic denture base
+Enumerate processing stages.|Flasking;Wax elimination;Packing;Curing;Deflasking;Remounting;Occlusion balancing;Finishing and polishing
+Enumerate parts of the dental flask.|Base (cup): contains a round knock-out plate;Middle part: ring;Top part (lid): contains escape holes
+Enumerate the steps of flasking.|Soak the cast and mounting in water for a few minutes;Split the cast from the articulator and save the plaster mounting for remounting;Apply tin foil or Vaseline as separating medium;Fix the cast in the lower half of the flask with stone or plaster;Allow to set and clean the flask edges for metal to metal contact;Apply separating medium on the plaster;Position the middle ring;Pour the second mix of stone up to occlusal surfaces and incisal edges;Complete the pour, fill the ring and place the lid;Secure in the flask press until initial set of stone
+Describe wax elimination and packing.|Wax elimination: immerse the flask in boiling water for 5 minutes, then open it and remove wax and temporary base;Mix 10 ml monomer with 30 ml polymer in a porcelain jar;Cover for 3 minutes and pack at the dough (non sticky) stage;Pack in the upper half with enough material for over packing;Trial closure with a plastic sheet in the bench press, closing slowly;Trim the excess until metal edges are in complete contact;Clamp and leave under pressure 30 minutes before curing
+Describe the curing cycles.|Short cycle: 160 F for 90 minutes;Long cycle: 9 hours at constant 160 F (70 C), then 212 F (100 C) for 30 minutes
+Enumerate causes of porosity.|Insufficient dough;Packing at sticky stage;Rapid rise in temperature;Lack of metal to metal contact
+Enumerate causes of crazing and sandy appearance.|Crazing: contamination, rapid rise in temperature, rapid cooling;Sandy appearance: dry mix, evaporation of monomer, delayed curing
+Enumerate causes of nodules and cracked teeth.|Nodules: stone not properly spatulated, air bubbles within the stone;Cracked or fractured teeth: improper flasking or deflasking, rapid curing or cooling, too much monomer
+Enumerate causes of tooth movement.|Plaster instead of stone;Not enough time for plaster setting;Late packing or overpacking;Incomplete flask closure;Rapid pressure;Teeth not retained`,
+`Enumerate causes of denture fracture.|Insufficient relief in the midline, breaking during function (new dentures);Alveolar bone resorption with loss of relief (old dentures);Accidental;Teeth off the ridge;Premature contacts
+Classify causes of fracture: constructional faults.|Posterior teeth, particularly upper, set outside the ridge;Unbalanced articulation;Inadequate relief of the upper denture causing midline fracture;Inaccurate impression giving uneven support;Incorrect dough consistency when packing;Inadequate polymerization time and temperature;Rapid cooling after processing;Excessive grinding of porcelain teeth
+Classify causes of fracture: in and out of the mouth.|In the mouth: excessive masticatory force, clenching or grinding;In the mouth: alveolar ridge resorption;In the mouth: high labial frenum needing a deep notch;In the mouth: inadequate midline relief with fatigue fracture;Out of the mouth: excessive pressure during cleaning;Out of the mouth: dropping the denture
+Enumerate causes of teeth off but not broken.|Insufficient packing of acrylic resin;Film of grease, separating medium or wax on resin teeth;Packing when the dough is too advanced, so insufficient free monomer to unite with the teeth
+Enumerate midline repair steps.|Clean the broken edges from food and debris;Re-assemble the broken parts;Block out undercuts;Pour a cast;Clean the fractured parts;Widen and bevel the fractured parts;Add dovetails to increase surface area;Wax up the fractured area and make a plaster index;Paint monomer on cut surfaces;Add self cure resin and place the index;Finish and polish
+How do you repair a missing part or a tooth?|Missing part: new impression with the denture in the mouth;Pour a cast and paint auto-polymerizing resin to replace the missing portion;Anterior tooth: a labial plaster index is used;Posterior teeth: remount the denture for occlusal correction`];
+// give reason, one string per chapter
+const G=[`An immediate denture is prepared before extraction.|So that it can be inserted at the time of tooth removal
+The impression surface is also called the fitting surface.|It is in intimate contact with the alveolar ridge
+The polished surface is also called the outer surface.|It opposes the mucosa of the lip and cheek and is in contact with the oral cavity
+A complete denture has three surfaces while the denture base has two.|The denture has inner, outer and teeth surfaces;The base has only inner and outer surfaces`,
+`The interpupillary line is important in denture construction.|It helps orientation of the incisal plane
+The ala-tragus line is important.|It helps orientation of the posterior occlusal plane
+The canthus-tragus line is important.|It is used for arbitrary location of the condyles
+Proper anterior tooth position and flange contour are important for the nasolabial sulcus and philtrum.|They approximately restore their original form
+The vermilion border drops inward after extraction.|Loss of teeth and resorption of the labial alveolar bone remove its support
+The modiolus drops inward in edentulous patients.|Loss of teeth and bone resorption, mainly loss of maxillary teeth, deprive it of support
+The mentolabial sulcus is a useful diagnostic landmark.|Its curvature indicates the maxillo-mandibular relationship`,
+`The maxillary residual ridge is a primary stress bearing area.|It is covered by a layer of dense fibrous connective tissue favorable for support
+The buccal shelf is a primary stress bearing area.|It is parallel to the occlusal plane;Its bone is very dense compact bone
+The maxillary tuberosity should be covered by the denture.|It plays a role in retention and support
+Extremely large tuberosities may need surgical correction.|So they do not interfere with denture insertion
+The median palatine raphe should be relieved.|Lack of relief causes rocking of the denture and midline fracture
+The incisive papilla should be relieved.|To avoid interference with the nasopalatine nerves and vessels, which might cause burning sensation
+The mental foramen should be relieved.|To prevent nerve compression, pain and numbness of the lower lip
+The retromolar pad should be covered by the lower denture.|It acts as a shock absorber
+A large torus may need surgical removal.|It prevents proper seating of the denture
+Genial tubercles may cause discomfort.|With severe ridge resorption they may be exposed to the denture base
+The labial, buccal and lingual frena need notches in the denture.|To allow their functional movements
+The buccinator does not displace the denture during contraction.|Its fibres run horizontally
+The distobuccal flange should be contoured to allow masseter action.|Otherwise the denture is displaced or the patient feels soreness
+The lingual flange should not extend into the sublingual gland area.|With excessive resorption the gland may bulge above the body of the mandible
+Overextension at the palatoglossal arch should be avoided.|It causes sore throat`,
+`A special tray is better than a stock tray for the final impression.|It fits accurately;Less bulk of material, so less dimensional change;Less material is used;More comfortable for the patient
+A wax spacer is used.|It provides space of even thickness, so any dimensional change is equal
+The spacer helps with plaster impressions.|The suitable thickness helps the fractured pieces to be accurately reassembled
+The impression is boxed before pouring.|To produce the desired size and form of the cast base;To preserve the impression borders
+The mucostatic technique is used with a flabby ridge.|It records the tissues at rest, without displacing them`,
+`Relief is needed under the denture base.|To compensate for bone resorption;To keep denture stability for a long time;To compensate for technical discrepancies;For patient comfort
+Relief is done on the master cast, not the study cast.|It is done after the secondary impression, on the cast used to make the denture
+The posterior palatal seal increases retention.|It increases the effect of atmospheric pressure
+The posterior palatal seal reduces gagging.|It is inconspicuous to the tongue
+The posterior palatal seal is narrow in its central part.|Because of the posterior nasal spine
+A Class I soft palate is favorable for the seal.|Its gentle curvature and minimal muscular activity allow a broader seal area
+The depth of the seal differs between individuals.|It depends on the compressibility of the soft tissue`,
+`Recording bases are stabilised.|Relining with ZnO eugenol over tin foil on the master cast improves their fit
+Resin trial bases are preferred to shellac.|Accurate fit;High strength;Dimensional stability
+Permanent trial bases have an advantage at try-in.|They give a good idea about extension, retention and stability of the final denture
+Permanent trial bases have a disadvantage.|Additional shrinkage occurs on the second processing when teeth are added
+The trial base is relieved from undercuts.|So it seats and is removed without damaging the cast or tissues
+The midline, lip lines and canine lines are marked on the rims.|To choose the artificial teeth: midline position, length from lip lines and width from canine lines`,
+`A face bow is used.|To record the relation of the maxilla to the rotational axis of the mandible;To transfer it to the articulator
+An articulator is used.|To act as the patient in the patient's absence by simulating mandibular movements
+The kinematic face bow is more accurate than the arbitrary one.|It locates the exact axis of rotation of the condyles
+A semi-adjustable articulator is better than a mean value one.|It also accepts a protrusive record to adjust the horizontal condylar path
+A fully adjustable articulator is the most accurate.|It accepts protrusive, right lateral and left lateral records`,
+`Condylar path inclination differs between people and between sides.|It depends on glenoid fossa shape, disc thickness, condyle-disc relation and extent of protrusion
+Border movements can be recorded reliably.|They are maximum movements and are repeatable
+Christensen's phenomenon is important in complete dentures.|It has no significant effect on natural teeth but dislodges dentures and decreases their stability
+Vertical overlap changes the incisal angle.|The greater the vertical overlap, the greater the incisal angle
+Horizontal overlap changes the incisal angle.|The greater the horizontal overlap, the smaller the incisal angle`,
+`A free way space must be present.|It is the space between the teeth at rest (2-4 mm), so obliterating it prevents a comfortable resting position
+High VDO causes clicking of teeth.|The free way space is lost, so teeth meet during speech and mastication
+High VDO causes soreness and bone resorption.|The residual ridge is under constant excessive load
+Low VDO causes angular cheilitis.|Overclosure leads to folding at the corners of the mouth, which stay moist
+The patient's head position is controlled while recording VDR.|Head position, respiration and stress change the VDR
+Record bases and casts must not touch before mounting.|Only wax rims should contact, otherwise the mounting will be incorrect
+An extraoral tracer has an advantage.|It allows visualization and gives a magnified tracing`,
+`The buccolingual width of posterior teeth is less than natural teeth.|To reduce occlusal forces on the ridge;To help the cheeks and tongue keep the denture in place
+Teeth are not set on the ascending part of the mandible.|Forces on an inclined plane may dislodge the denture
+Porcelain teeth preserve the vertical dimension.|They resist wear and abrasion
+Acrylic teeth are preferred with small interarch space and flabby ridges.|They are easy to adjust, resilient and act as shock absorbers
+Acrylic teeth unite better with the denture base.|The union is chemical, while porcelain union is mechanical
+Porcelain teeth cause clicking.|They are hard, brittle and not resilient`,
+`Flanges are waxed concave rather than convex.|To aid seating the denture rather than unseating it
+Buccal flanges are concave.|To let the buccinator lie against them, aiding retention and stability
+No concavity is made on the lingual directly under the teeth.|The tongue may lie in it and dislodge the lower denture
+The palate should be thin and uniform.|So it does not encroach on the tongue space
+Improper palatal waxing affects speech.|A thick palate makes S sound like TH (lisping);Insufficient wax gives whistling
+Borders are contoured to the vestibule length and width.|To produce a perfect peripheral seal
+Rugae are copied on the palate.|This helps reduce the disability in some cases
+Stippling has both an advantage and a disadvantage.|It reduces the shiny appearance;It increases stain and calculus deposits`,
+`The plaster mounting is saved before flasking.|To remount the cast after curing and refine the occlusion
+A separating medium is applied.|So the stone and plaster portions can be separated
+Plaster is cleaned from the flask edges.|So it does not interfere with metal-to-metal contact
+Strict cleanliness is needed while handling acrylic.|Foreign matter may change its colour and physical properties
+Excess material is used on the first closure.|To ensure over packing so the whole mould is filled
+The flask is closed slowly in the press.|To give the acrylic resin time to flow
+Porosity occurs with a rapid temperature rise.|Fast heating during curing causes porosity, so a controlled curing cycle is used
+Clamped flasks are kept under pressure before and during curing.|To keep the flask closed and prevent porosity and tooth movement
+Stone, not plaster, is used around the teeth.|Plaster can allow tooth movement`,
+`Midline fracture happens in new dentures.|Insufficient relief in the midline makes the denture flex over the hard palate
+Old ill-fitting dentures fracture.|Alveolar resorption gives uneven support
+Repair of an old denture is followed by relining.|To improve fit, otherwise it will fracture again
+Setting upper posterior teeth outside the ridge causes fracture.|Force is applied outside the axis of the ridge
+Teeth may come off without breaking.|Insufficient packing;Grease, separating medium or wax on the teeth;Dough too advanced, so little free monomer to bond
+Dovetails are made at the fracture line.|To increase the surface area
+Cold cure resin is advised for repairs.|To minimize warpage of the old denture material
+Replacing posterior teeth needs remounting.|Occlusion is a factor, so it must be corrected`];
+const $=i=>document.getElementById(i);let n=0,view=0,right=0,done=0;
+function draw(){const out=$('out');out.textContent='';right=done=0;$('h').textContent=C[n][0];$('score').textContent='';
+$('ch').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i==n));
+$('tq').setAttribute('aria-pressed',!view);$('ts').setAttribute('aria-pressed',view==1);$('tw').setAttribute('aria-pressed',view==2);$('all').hidden=view==1||(!view&&!Q[n]);
+if(view==2){(W[n]+'\n'+G[n].split('\n').map(x=>'Give reason: '+x).join('\n')).split('\n').forEach((l,i)=>{const [q,a]=l.split('|'),e=document.createElement('div');e.className='q en';e.innerHTML=`<p><b>${i+1}. ${q}</b></p><button>Show answer</button><div class="a"><ul>${a.split(';').map(x=>'<li>'+x+'</li>').join('')}</ul></div>`;e.querySelector('button').onclick=()=>e.classList.toggle('show');out.append(e)});return}
+if(view==1){out.innerHTML='<div class="s en" dir="auto"><ul>'+C[n][1].map(x=>'<li>'+x+'</li>').join('')+'</ul></div>';return}
+if(!Q[n]){out.innerHTML='<div class="s">أسئلة الشابتر ده لسه ما اتضافتش. الملخص جاهز في زرار Summary.</div>';return}
+Q[n].split('\n').forEach((l,i)=>{const [q,c,a,b,d,idea]=l.split('|'),o=[c,a,b,d];for(let j=3;j>0;j--){const k=Math.floor(Math.random()*(j+1));[o[j],o[k]]=[o[k],o[j]]}
+const e=document.createElement('div');e.className='q';e.innerHTML=`<p class="en"><b>${i+1}. ${q}</b></p><div class="en"></div><div class="a"><p class="en">✔ ${c}</p><p>💡 فكرة السؤال: ${idea}</p></div>`;
+o.forEach(t=>{const x=document.createElement('button');x.textContent=t;x.onclick=()=>{if(e.dataset.d)return;e.dataset.d=1;done++;if(t==c){x.className='ok';right++}else{x.className='no';[...x.parentNode.children].find(y=>y.textContent==c).className='ok'}e.classList.add('show');$('score').textContent=`النتيجة: ${right} من ${done}`};e.children[1].append(x)});out.append(e)})}
+C.forEach((c,i)=>{const b=document.createElement('button');b.textContent=c[0];b.dir='ltr';b.onclick=()=>{n=i;draw()};$('ch').append(b)});
+$('tq').onclick=()=>{view=0;draw()};$('ts').onclick=()=>{view=1;draw()};$('tw').onclick=()=>{view=2;draw()};
+$('all').onclick=()=>{const q=[...document.querySelectorAll('.q')],s=q.some(e=>!e.classList.contains('show'));q.forEach(e=>e.classList.toggle('show',s))};
+draw();
+</script></body></html>
